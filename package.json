@@ -1,9 +1,9 @@
 {
   "name": "enterprise-architect-website",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "homepage": "/",
   "private": true,
-  "description": "Professional website for an Enterprise IT Solution Architect specializing in Microsoft Enterprise Cloud and Server Solutions.",
+  "description": "gregsnow.net — the personal site of Gregory Snow, Solution Architect. Editorial React build deployed to AWS Amplify Hosting.",
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
@@ -13,10 +13,6 @@
     "deploy": "gh-pages -d build"
   },
   "dependencies": {
-    "@emotion/react": "^11.11.1",
-    "@emotion/styled": "^11.11.0",
-    "@mui/icons-material": "^5.17.1",
-    "@mui/material": "^5.14.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-scripts": "5.0.1"

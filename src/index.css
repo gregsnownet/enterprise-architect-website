@@ -1,196 +1,103 @@
-* {
-  margin: 0;
-  padding: 0;
+/* ==========================================================================
+   Classical — tokens and global ground.
+   Warm near-black + paper + a single gold. Color is stroke, never fill:
+   no gradients, no filled accent surfaces, no shadows.
+   ========================================================================== */
+
+:root {
+  /* Ground */
+  --paper: #f3f2f2;             /* content ground */
+  --surface: #eae9e9;           /* plate mat */
+  --ink: #201f1d;               /* body text on paper */
+  --dark: #16130d;              /* bands, header, hero, footer, body bg */
+  --paper-on-dark: #f2eee6;     /* text on dark */
+
+  /* Accent — one gold, three steps */
+  --gold: #b68235;              /* rules, borders, numerals, underlines */
+  --gold-deep: #7d5411;         /* accent-colored text on paper (contrast-safe) */
+  --gold-light: #d9a75e;        /* accent text and kickers on dark */
+
+  /* Hairlines */
+  --divider: rgba(32, 31, 29, 0.16);
+  --divider-light: rgba(32, 31, 29, 0.12);
+  --divider-on-dark: rgba(242, 238, 230, 0.14);
+
+  /* Type */
+  --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Lora', Georgia, 'Times New Roman', serif;
+
+  /* Frame */
+  --measure: 1120px;
+  --gutter: clamp(20px, 5vw, 44px);
+  --radius-sm: 3px;
+  --radius: 4px;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
-  font-family: 'Inter', 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+  margin: 0;
+  /* Dark so overscroll shows near-black, not white. */
+  background: var(--dark);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: #f8fafc;
-  color: #0f172a;
-  min-height: 100vh;
-  line-height: 1.6;
-}
-
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-}
-
-/* Selection color */
-::selection {
-  background: rgba(99, 102, 241, 0.2);
-  color: #0f172a;
-}
-
-/* Focus styles for accessibility */
-*:focus-visible {
-  outline: 2px solid #6366f1;
-  outline-offset: 2px;
-}
-
-/* Animations */
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.7;
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes gradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-/* Typography enhancements */
-h1, h2, h3, h4, h5, h6 {
-  font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
 a {
-  color: #6366f1;
+  color: var(--gold-deep);
   text-decoration: none;
-  transition: color 0.2s ease;
+  text-underline-offset: 3px;
 }
 
 a:hover {
-  color: #4f46e5;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
 }
 
-/* Button hover effects */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+textarea,
 button {
-  transition: all 0.3s ease;
+  font: inherit;
+  color: inherit;
 }
 
-/* Card hover animations */
-.MuiPaper-root {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+input::placeholder,
+textarea::placeholder {
+  color: rgba(32, 31, 29, 0.38);
 }
 
-/* Responsive typography */
-@media (max-width: 600px) {
-  html {
-    font-size: 14px;
-  }
+::selection {
+  background: rgba(182, 130, 53, 0.3);
 }
 
-@media (min-width: 1200px) {
-  html {
-    font-size: 16px;
-  }
+/* Themed focus only — never the browser's blue ring, and never on mouse. */
+:focus {
+  outline: none;
 }
 
-/* Print styles */
-@media print {
-  body {
-    background: white;
-  }
-
-  .MuiTabs-root,
-  button {
-    display: none !important;
-  }
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
 }
 
-/* Reduce motion for accessibility */
+/* The one piece of motion on the site is the scroll-to-top on tab change,
+   handled in JS and gated on this same preference. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-
   html {
     scroll-behavior: auto;
   }
-}
-
-/* Dark mode support (future enhancement) */
-@media (prefers-color-scheme: dark) {
-  /* Add dark mode styles here when needed */
 }
