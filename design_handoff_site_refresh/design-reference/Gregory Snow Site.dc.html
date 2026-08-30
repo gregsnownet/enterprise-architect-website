@@ -13,347 +13,340 @@
 <script src="./image-slot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-  body { margin:0; background:#16130d; color:var(--color-text,#201f1d); font-family:var(--font-body,"Lora",Georgia,serif); -webkit-font-smoothing:antialiased; }
+  body { margin:0; background:#0f1319; color:#0f1319; font-family:"IBM Plex Sans",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
   * { box-sizing:border-box; }
-  a { color:var(--color-accent-700,#7d5411); text-decoration:none; text-underline-offset:3px; }
-  a:hover { color:var(--color-text,#201f1d); text-decoration:underline; text-decoration-color:var(--color-accent,#b68235); }
-  ::selection { background:rgba(182,130,53,0.3); }
+  h1, h2, h3, h4 { font-family:"Archivo",system-ui,sans-serif; }
+  a { color:#1b4dd8; text-decoration:none; }
+  a:hover { color:#0f1319; text-decoration:underline; text-underline-offset:3px; }
+  ::selection { background:rgba(27,77,216,0.16); }
   :focus { outline:none; }
-  :focus-visible { outline:2px solid var(--color-accent,#b68235); outline-offset:2px; }
+  :focus-visible { outline:2px solid #1b4dd8; outline-offset:3px; }
   input, textarea, button { font:inherit; color:inherit; }
-  input::placeholder, textarea::placeholder { color:rgba(32,31,29,0.38) }
+  input::placeholder, textarea::placeholder { color:rgba(15,19,25,0.35); }
 </style>
 </helmet>
 
-<div style="min-height:100vh; background:var(--color-bg,#f3f2f2); font-family:var(--font-body,'Lora',Georgia,serif); font-size:16px; line-height:1.7">
+<div style="min-height:100vh; background:#f6f7f9; font-family:'IBM Plex Sans',system-ui,sans-serif; font-size:16px; line-height:1.65; color:#0f1319">
 
-  <header style="background:#16130d; color:#f2eee6; border-bottom:1px solid rgba(242,238,230,0.14); position:sticky; top:0; z-index:30">
-    <div style="max-width:1120px; margin:0 auto; padding:0 clamp(20px,5vw,44px); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 32px; min-height:66px">
-      <div style="display:flex; align-items:center; gap:14px; padding:10px 0">
-        <span style="display:grid; place-items:center; width:34px; height:34px; border:1px solid var(--color-accent,#b68235); border-radius:var(--radius-sm,3px); font-family:var(--font-heading,'Cormorant Garamond',serif); font-size:14px; letter-spacing:0.06em; color:#d9a75e; font-feature-settings:'tnum'">GS</span>
-        <span style="display:flex; flex-direction:column; line-height:1.2">
-          <span style="font-family:var(--font-heading,'Cormorant Garamond',serif); font-size:20px; letter-spacing:0.01em">Gregory Snow</span>
-          <span style="font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(242,238,230,0.5)">Solution Architect · San Diego</span>
+  <header style="background:#0f1319; color:#f4f6f8; border-bottom:1px solid rgba(244,246,248,0.1); position:sticky; top:0; z-index:40">
+    <div style="max-width:1240px; margin:0 auto; padding:0 clamp(20px,4vw,48px); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 32px; min-height:64px">
+      <div style="display:flex; align-items:center; gap:13px; padding:10px 0">
+        <span style="display:grid; place-items:center; width:32px; height:32px; background:#1b4dd8; border-radius:6px; font-family:'IBM Plex Mono',monospace; font-size:12.5px; font-weight:500; letter-spacing:0.02em; color:#fff">GS</span>
+        <span style="display:flex; flex-direction:column; line-height:1.25">
+          <span style="font-family:'Archivo',sans-serif; font-weight:600; font-size:16px; letter-spacing:-0.02em">Gregory Snow</span>
+          <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(244,246,248,0.52)">Enterprise IT Solutions Architect</span>
         </span>
       </div>
-      <nav style="display:flex; gap:2px; flex-wrap:wrap">
+      <nav style="display:flex; gap:4px; flex-wrap:wrap">
         <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="5">
-          <button type="button" onClick="{{ item.go }}" style="{{ item.style }}" style-hover="color:#f2eee6">{{ item.label }}</button>
+          <button type="button" onClick="{{ item.go }}" style="{{ item.style }}" style-hover="color:#ffffff">{{ item.label }}</button>
         </sc-for>
       </nav>
     </div>
   </header>
 
-  <section style="background:#16130d; color:#f2eee6; position:relative; overflow:hidden">
-    <span aria-hidden="true" style="position:absolute; right:-2vw; top:-6vw; font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:300; font-size:38vw; line-height:0.72; color:rgba(217,167,94,0.07); pointer-events:none; user-select:none; font-feature-settings:'tnum'">GS</span>
-    <div style="position:relative; max-width:1120px; margin:0 auto; padding:clamp(56px,9vw,104px) clamp(20px,5vw,44px) clamp(40px,5vw,60px); display:flex; flex-wrap:wrap; gap:48px 72px; align-items:flex-end">
-      <div style="flex:3 1 420px; min-width:0">
-        <p style="margin:0 0 30px; font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:#d9a75e; font-feature-settings:'tnum'">Enterprise architecture · Navy Enterprise Networks · AI-built software</p>
-        <h1 style="font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:300; font-size:clamp(38px,7vw,80px); line-height:1.02; letter-spacing:-0.022em; margin:0 0 30px; text-wrap:balance">I architect enterprise systems — and lately I build the software myself.</h1>
-        <p style="margin:0; max-width:54ch; font-size:18.5px; color:rgba(242,238,230,0.76)">Twenty years designing IT for defense, healthcare, and legal organizations. Today I lead technical delivery for a 90-person team on Navy Enterprise Networks, and I use AI coding tools daily to take an idea from whiteboard to deployed software in days rather than quarters.</p>
+  <section style="background:#0f1319; color:#f4f6f8; position:relative; overflow:hidden; background-image:repeating-linear-gradient(to right, rgba(244,246,248,0.045) 0 1px, transparent 1px 88px), repeating-linear-gradient(to bottom, rgba(244,246,248,0.045) 0 1px, transparent 1px 88px)">
+    <div style="position:absolute; inset:0; background:radial-gradient(120% 80% at 12% 0%, rgba(27,77,216,0.22), transparent 62%); pointer-events:none"></div>
+    <div style="position:relative; max-width:1240px; margin:0 auto; padding:clamp(56px,8vw,108px) clamp(20px,4vw,48px) clamp(44px,5vw,68px); display:flex; flex-wrap:wrap; gap:48px 72px; align-items:flex-end">
+      <div style="flex:3 1 460px; min-width:0">
+        <p style="margin:0 0 26px; font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.16em; text-transform:uppercase; color:#7fa2f5">Enterprise architecture · Cloud · AI-accelerated delivery</p>
+        <h1 style="font-weight:600; font-size:clamp(38px,6.4vw,76px); line-height:1.02; letter-spacing:-0.035em; margin:0 0 28px; text-wrap:balance">Enterprise systems that move at mission speed.</h1>
+        <p style="margin:0; max-width:58ch; font-size:19px; line-height:1.6; color:rgba(244,246,248,0.74)">I am an Enterprise IT Solutions Architect with twenty years designing, securing, and modernizing mission-critical infrastructure for defense, healthcare, and legal organizations. Today I lead technical delivery for a 90-person team on Navy Enterprise Networks, using AI-accelerated engineering to carry solutions from concept to production in days.</p>
         <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:36px">
-          <button type="button" onClick="{{ goProjects }}" style="cursor:pointer; font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:600; font-size:15px; letter-spacing:0.02em; color:#d9a75e; background:transparent; border:1px solid var(--color-accent,#b68235); border-radius:var(--radius-sm,4px); padding:12px 24px" style-hover="background:rgba(217,167,94,0.14)">Six projects, most built with AI</button>
-          <a href="mailto:gregoryasnow@gmail.com" style="font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:600; font-size:15px; color:#f2eee6; border:1px solid rgba(242,238,230,0.28); border-radius:var(--radius-sm,4px); padding:12px 24px" style-hover="background:rgba(242,238,230,0.08); text-decoration:none">Get in touch</a>
+          <button type="button" onClick="{{ goProjects }}" style="cursor:pointer; font-family:'IBM Plex Sans',sans-serif; font-weight:500; font-size:15px; color:#ffffff; background:#1b4dd8; border:1px solid #1b4dd8; border-radius:7px; padding:13px 24px" style-hover="background:#1740b8; border-color:#1740b8">View the work</button>
+          <a href="mailto:gregoryasnow@gmail.com" style="font-weight:500; font-size:15px; color:#f4f6f8; border:1px solid rgba(244,246,248,0.26); border-radius:7px; padding:13px 24px" style-hover="background:rgba(244,246,248,0.08); text-decoration:none; color:#ffffff">Start a conversation</a>
         </div>
       </div>
-      <dl style="margin:0; flex:1 1 250px; min-width:0; display:grid; gap:0; border-top:1px solid rgba(242,238,230,0.2)">
+      <dl style="margin:0; flex:1 1 280px; min-width:0; display:grid; gap:0; border-top:1px solid rgba(244,246,248,0.16)">
         <sc-for list="{{ facts }}" as="fact" hint-placeholder-count="4">
-          <div style="padding:13px 0; border-bottom:1px solid rgba(242,238,230,0.2)">
-            <dt style="font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(242,238,230,0.48); margin-bottom:3px">{{ fact.label }}</dt>
-            <dd style="margin:0; font-family:var(--font-heading,'Cormorant Garamond',serif); font-size:23px; line-height:1.2; color:#f2eee6; font-feature-settings:'tnum'">{{ fact.value }}</dd>
+          <div style="padding:15px 0; border-bottom:1px solid rgba(244,246,248,0.16)">
+            <dt style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(244,246,248,0.5); margin-bottom:5px">{{ fact.label }}</dt>
+            <dd style="margin:0; font-family:'Archivo',sans-serif; font-weight:500; font-size:20px; line-height:1.25; letter-spacing:-0.02em; color:#f4f6f8">{{ fact.value }}</dd>
           </div>
         </sc-for>
       </dl>
     </div>
-    <div style="position:relative; border-top:1px solid rgba(242,238,230,0.14)">
-      <div style="max-width:1120px; margin:0 auto; padding:14px clamp(20px,5vw,44px); display:flex; flex-wrap:wrap; gap:6px 28px; font-size:10.5px; letter-spacing:0.16em; text-transform:uppercase; color:rgba(242,238,230,0.44); font-feature-settings:'tnum'">
-        <span>32.7157° N, 117.1611° W</span>
-        <span>Twenty years in IT</span>
-        <span>Ships code on weekends</span>
+    <div style="position:relative; border-top:1px solid rgba(244,246,248,0.1)">
+      <div style="max-width:1240px; margin:0 auto; padding:15px clamp(20px,4vw,48px); display:flex; flex-wrap:wrap; gap:8px 36px; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.13em; text-transform:uppercase; color:rgba(244,246,248,0.46)">
+        <span>Twenty years enterprise IT</span>
+        <span>90+ person delivery team</span>
+        <span>Azure Solutions Architect Expert</span>
       </div>
     </div>
   </section>
 
   <sc-if value="{{ showAbout }}" hint-placeholder-val="{{ true }}">
-    <div>
-      <div style="background:#16130d; color:#f2eee6; position:relative; overflow:hidden">
-        <span aria-hidden="true" style="position:absolute; right:clamp(20px,5vw,44px); bottom:-0.28em; font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:300; font-size:clamp(96px,15vw,190px); line-height:0.8; color:rgba(217,167,94,0.15); pointer-events:none; user-select:none; font-feature-settings:'tnum'">I</span>
-        <div style="position:relative; max-width:1120px; margin:0 auto; padding:clamp(38px,5vw,56px) clamp(20px,5vw,44px)">
-          <p style="margin:0 0 10px; font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:#d9a75e">Chapter one</p>
-          <h2 style="font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:300; font-size:clamp(32px,5vw,52px); line-height:1.06; letter-spacing:-0.018em; margin:0">About</h2>
+    <section style="background:#f6f7f9">
+      <div style="max-width:1240px; margin:0 auto; padding:clamp(48px,6vw,84px) clamp(20px,4vw,48px)">
+        <div style="display:flex; align-items:baseline; gap:16px; padding-bottom:18px; border-bottom:1px solid rgba(15,19,25,0.12); margin-bottom:clamp(32px,4vw,48px)">
+          <span style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.14em; color:#1b4dd8">01</span>
+          <h2 style="font-weight:600; font-size:clamp(28px,3.6vw,42px); letter-spacing:-0.032em; margin:0; line-height:1.08">About</h2>
         </div>
-      </div>
-      <section style="background:var(--color-bg,#f3f2f2)">
-        <div style="max-width:1120px; margin:0 auto; padding:clamp(44px,6vw,72px) clamp(20px,5vw,44px)">
-          <div style="max-width:74ch">
-            <p style="margin:0 0 20px; font-size:19px; text-align:justify; hyphens:auto">I started as a systems analyst racking servers and I never stopped being hands-on. That is the through-line: I can hold an enterprise architecture in my head and still open a terminal. Over twenty years I have carried Windows Server, Active Directory, PKI, Exchange, and Azure estates through migrations, audits, and outages in places where downtime is measured in patient care or mission readiness.</p>
-            <p style="margin:0 0 20px; font-size:19px; text-align:justify; hyphens:auto">What changed in the last two years is speed. I use Claude, Copilot, and ChatGPT the way I once used a lab: to draft solution designs, generate and review automation, pressure-test architecture decisions, and turn engineering documentation around in an afternoon. My team ships faster because the boring sixty percent is now a conversation. I am careful about it — AI drafts, engineers own, and nothing reaches a production Navy network without a person who can defend every line of it.</p>
-            <p style="margin:0; font-size:19px; text-align:justify; hyphens:auto">I also build my own software now, which I did not do five years ago: iOS apps, web platforms, cloud infrastructure. It has made me a better architect. Once you have shipped and maintained an application yourself, you write very different requirements for the people who do it at scale.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:40px 64px">
+          <div style="flex:3 1 440px; min-width:0">
+            <p style="margin:0 0 22px; font-size:19px; line-height:1.68">I translate mission requirements into architecture that is secure, scalable, and genuinely supportable. Twenty years in, the through-line is that I have never stopped being hands-on — I can hold an enterprise architecture in my head and still open a terminal. I have carried Windows Server, Active Directory, PKI, Exchange, and Azure estates through migrations, audits, and outages in environments where downtime is measured in patient care or mission readiness.</p>
+            <p style="margin:0 0 22px; font-size:19px; line-height:1.68">What changed in the last two years is velocity. I use Claude, Copilot, and ChatGPT the way I once used a lab: to draft solution designs, generate and review automation, pressure-test architecture decisions, and turn engineering documentation around in an afternoon. My team delivers faster because the mechanical work is now a conversation. The discipline matters as much as the speed — AI drafts, engineers own, and nothing reaches a production Navy network without a person who can defend every line of it.</p>
+            <p style="margin:0; font-size:19px; line-height:1.68">I build software myself: iOS applications, web platforms, cloud infrastructure. It has made me a better architect. Once you have shipped and maintained an application end to end, you write sharper requirements for the teams who do it at scale.</p>
           </div>
+          <div style="flex:1 1 280px; min-width:0; align-self:flex-start; background:#ffffff; border:1px solid rgba(15,19,25,0.11); border-radius:10px; padding:26px 26px 22px">
+            <p style="margin:0 0 6px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:#1b4dd8">Lead certification</p>
+            <p style="margin:0 0 14px; font-family:'Archivo',sans-serif; font-weight:600; font-size:22px; line-height:1.2; letter-spacing:-0.025em">Microsoft Certified: Azure Solutions Architect Expert</p>
+            <p style="margin:0; font-size:15.5px; line-height:1.6; color:rgba(15,19,25,0.66)">The expert-level Microsoft credential for designing infrastructure, identity, security, and governance on Azure — the discipline behind the Navy's Azure Government and GCC High deployments I architect today.</p>
+          </div>
+        </div>
 
-          <hr style="height:1px; border:0; background:var(--color-divider,rgba(32,31,29,0.16)); margin:clamp(40px,5vw,56px) 0 30px">
-          <h3 style="font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:600; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; margin:0 0 22px; color:rgba(32,31,29,0.6)">Selected accomplishments</h3>
-          <ol style="margin:0; padding:0; list-style:none; display:grid; gap:0; max-width:82ch">
+        <div style="margin-top:clamp(44px,5vw,64px)">
+          <h3 style="font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; margin:0 0 22px; color:rgba(15,19,25,0.55)">Selected impact</h3>
+          <ol style="margin:0; padding:0; list-style:none; display:grid; gap:0">
             <sc-for list="{{ accomplishments }}" as="item" hint-placeholder-count="6">
-              <li style="display:grid; grid-template-columns:46px minmax(0,1fr); gap:18px; padding:17px 0; border-top:1px solid rgba(32,31,29,0.12)">
-                <span style="font-family:var(--font-heading,'Cormorant Garamond',serif); font-size:16px; color:var(--color-accent,#b68235); padding-top:3px; font-feature-settings:'tnum'">{{ item.n }}</span>
-                <span style="font-size:17px; color:rgba(32,31,29,0.86)">{{ item.text }}</span>
+              <li style="display:grid; grid-template-columns:44px minmax(0,1fr); gap:18px; padding:18px 0; border-top:1px solid rgba(15,19,25,0.1)">
+                <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#1b4dd8; padding-top:3px">{{ item.n }}</span>
+                <span style="font-size:17px; line-height:1.6; color:rgba(15,19,25,0.86)">{{ item.text }}</span>
               </li>
             </sc-for>
           </ol>
+        </div>
 
-          <hr style="height:1px; border:0; background:var(--color-divider,rgba(32,31,29,0.16)); margin:clamp(40px,5vw,56px) 0 30px">
-          <h3 style="font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:600; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; margin:0 0 26px; color:rgba(32,31,29,0.6)">Where I'm headed</h3>
-          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)); gap:30px">
+        <div style="margin-top:clamp(44px,5vw,64px)">
+          <h3 style="font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; margin:0 0 24px; color:rgba(15,19,25,0.55)">Where I am headed</h3>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:20px">
             <sc-for list="{{ goals }}" as="goal" hint-placeholder-count="4">
-              <div style="border-top:2px solid var(--color-accent,#b68235); padding-top:15px">
-                <h4 style="font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:600; font-size:22px; margin:0 0 9px; line-height:1.14">{{ goal.title }}</h4>
-                <p style="margin:0; font-size:16px; color:rgba(32,31,29,0.74)">{{ goal.description }}</p>
+              <div style="background:#ffffff; border:1px solid rgba(15,19,25,0.11); border-radius:10px; padding:24px; border-top:2px solid #1b4dd8">
+                <h4 style="font-weight:600; font-size:19px; margin:0 0 10px; line-height:1.25; letter-spacing:-0.022em">{{ goal.title }}</h4>
+                <p style="margin:0; font-size:15.5px; line-height:1.6; color:rgba(15,19,25,0.68)">{{ goal.description }}</p>
               </div>
             </sc-for>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </sc-if>
 
   <sc-if value="{{ showProjects }}" hint-placeholder-val="{{ true }}">
-    <div>
-      <div style="background:#16130d; color:#f2eee6; position:relative; overflow:hidden">
-        <span aria-hidden="true" style="position:absolute; right:clamp(20px,5vw,44px); bottom:-0.28em; font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:300; font-size:clamp(96px,15vw,190px); line-height:0.8; color:rgba(217,167,94,0.15); pointer-events:none; user-select:none; font-feature-settings:'tnum'">II</span>
-        <div style="position:relative; max-width:1120px; margin:0 auto; padding:clamp(38px,5vw,56px) clamp(20px,5vw,44px)">
-          <p style="margin:0 0 10px; font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:#d9a75e">Chapter two</p>
-          <h2 style="font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:300; font-size:clamp(32px,5vw,52px); line-height:1.06; letter-spacing:-0.018em; margin:0 0 16px">Projects</h2>
-          <p style="margin:0; max-width:58ch; font-size:17.5px; color:rgba(242,238,230,0.7)">Side projects from the past several months — each one a problem I actually had, built with an AI pair, taken as far as it deserved to go. One of them is deliberately still an idea.</p>
+    <section style="background:#f6f7f9">
+      <div style="max-width:1240px; margin:0 auto; padding:clamp(48px,6vw,84px) clamp(20px,4vw,48px)">
+        <div style="display:flex; align-items:baseline; gap:16px; padding-bottom:18px; border-bottom:1px solid rgba(15,19,25,0.12); margin-bottom:26px">
+          <span style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.14em; color:#1b4dd8">02</span>
+          <h2 style="font-weight:600; font-size:clamp(28px,3.6vw,42px); letter-spacing:-0.032em; margin:0; line-height:1.08">Projects</h2>
         </div>
-      </div>
-      <section style="background:var(--color-bg,#f3f2f2)">
-        <div style="max-width:1120px; margin:0 auto; padding:clamp(24px,4vw,44px) clamp(20px,5vw,44px) clamp(44px,6vw,72px)">
-          <div style="display:grid; gap:0">
-            <sc-for list="{{ projects }}" as="p" hint-placeholder-count="6">
-              <article style="display:flex; flex-wrap:wrap; gap:12px 24px; padding:clamp(26px,3.5vw,38px) 0; border-bottom:1px solid var(--color-divider,rgba(32,31,29,0.16))">
-                <span style="flex:0 0 46px; font-family:var(--font-heading,'Cormorant Garamond',serif); font-size:16px; color:var(--color-accent,#b68235); padding-top:9px; font-feature-settings:'tnum'">{{ p.n }}</span>
-                <div style="flex:1 1 340px; min-width:0">
-                  <div style="display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:12px">
-                    <h3 style="font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:600; font-size:clamp(24px,3vw,30px); margin:0; line-height:1.1; letter-spacing:-0.012em">{{ p.title }}</h3>
-                    <span style="{{ p.statusStyle }}">{{ p.status }}</span>
+        <p style="margin:0 0 clamp(28px,3.5vw,40px); max-width:66ch; font-size:18px; line-height:1.62; color:rgba(15,19,25,0.72)">Applications and platforms I designed, built, and deployed over the past several months — each one AI-accelerated from concept to working software. The last is still in design, on purpose.</p>
+        <div style="display:grid; gap:20px">
+          <sc-for list="{{ projects }}" as="p" hint-placeholder-count="6">
+            <article style="background:#ffffff; border:1px solid rgba(15,19,25,0.11); border-radius:12px; padding:clamp(24px,3vw,34px); display:flex; flex-wrap:wrap; gap:24px 32px">
+              <div style="flex:1 1 380px; min-width:0">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:14px">
+                  <div style="display:flex; align-items:baseline; gap:14px; min-width:0">
+                    <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#1b4dd8">{{ p.n }}</span>
+                    <h3 style="font-weight:600; font-size:clamp(23px,2.6vw,28px); margin:0; line-height:1.15; letter-spacing:-0.028em">{{ p.title }}</h3>
                   </div>
-                  <p style="margin:0 0 16px; max-width:58ch; font-size:18px; font-style:italic; color:rgba(32,31,29,0.74); border-left:2px solid var(--color-accent,#b68235); padding-left:16px">{{ p.idea }}</p>
-                  <p style="margin:0 0 14px; max-width:64ch; font-size:17px; color:rgba(32,31,29,0.84); text-align:justify; hyphens:auto">{{ p.description }}</p>
-                  <p style="margin:0 0 18px; max-width:64ch; font-size:16px; color:var(--color-accent-700,#7d5411)">{{ p.outcome }}</p>
-                  <div style="display:flex; gap:8px 10px; flex-wrap:wrap; align-items:center">
-                    <sc-for list="{{ p.stack }}" as="tech" hint-placeholder-count="4">
-                      <span style="font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(32,31,29,0.6); border-bottom:1px solid rgba(182,130,53,0.6); padding-bottom:3px">{{ tech }}</span>
-                    </sc-for>
-                  </div>
-                  <sc-if value="{{ p.hasLink }}" hint-placeholder-val="{{ false }}">
-                    <p style="margin:18px 0 0; font-size:15.5px">
-                      <a href="{{ p.url }}" target="_blank" rel="noopener" style="letter-spacing:0.02em; border-bottom:1px solid rgba(182,130,53,0.6); padding-bottom:2px">{{ p.urlLabel }}</a>
-                      <span style="color:rgba(32,31,29,0.45); margin-left:8px">↗</span>
-                    </p>
-                  </sc-if>
+                  <span style="{{ p.statusStyle }}">{{ p.status }}</span>
                 </div>
-                <sc-if value="{{ p.hasShot }}" hint-placeholder-val="{{ true }}">
-                  <div style="flex:0 1 auto; min-width:0; padding-top:6px">
-                    <div class="plate" style="{{ p.plateStyle }}">
-                      <image-slot id="{{ p.slot }}" shape="rect" fit="cover" placeholder="{{ p.shotHint }}"></image-slot>
-                    </div>
-                  </div>
+                <p style="margin:0 0 16px; max-width:62ch; font-size:17.5px; line-height:1.55; font-weight:500; color:#0f1319; border-left:2px solid #1b4dd8; padding-left:16px">{{ p.idea }}</p>
+                <p style="margin:0 0 16px; max-width:66ch; font-size:16.5px; line-height:1.65; color:rgba(15,19,25,0.76)">{{ p.description }}</p>
+                <p style="margin:0 0 20px; max-width:66ch; font-size:16px; line-height:1.6; font-weight:500; color:#1b4dd8">{{ p.outcome }}</p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+                  <sc-for list="{{ p.stack }}" as="tech" hint-placeholder-count="4">
+                    <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.06em; color:rgba(15,19,25,0.62); background:#f6f7f9; border:1px solid rgba(15,19,25,0.1); border-radius:5px; padding:4px 9px">{{ tech }}</span>
+                  </sc-for>
+                </div>
+                <sc-if value="{{ p.hasLink }}" hint-placeholder-val="{{ false }}">
+                  <p style="margin:20px 0 0; font-size:15.5px">
+                    <a href="{{ p.url }}" target="_blank" rel="noopener" style="font-weight:500; border-bottom:1px solid rgba(27,77,216,0.4); padding-bottom:2px">{{ p.urlLabel }} ↗</a>
+                  </p>
                 </sc-if>
-              </article>
-            </sc-for>
-          </div>
-          <p style="margin:26px 0 0; font-size:16px; color:rgba(32,31,29,0.62)">More in the workshop. For the technical detail on any of these, <a href="mailto:gregoryasnow@gmail.com">ask me directly</a>.</p>
+              </div>
+              <sc-if value="{{ p.hasShot }}" hint-placeholder-val="{{ true }}">
+                <div style="flex:0 1 auto; min-width:0">
+                  <div style="{{ p.shotStyle }}">
+                    <image-slot id="{{ p.slot }}" shape="rect" fit="cover" src="{{ p.shotSrc }}" alt="{{ p.shotAlt }}" placeholder="{{ p.shotHint }}"></image-slot>
+                  </div>
+                </div>
+              </sc-if>
+            </article>
+          </sc-for>
         </div>
-      </section>
-    </div>
+        <p style="margin:26px 0 0; font-size:16px; color:rgba(15,19,25,0.6)">For the technical detail on any of these, <button type="button" onClick="{{ goContact }}" style="cursor:pointer; background:transparent; border:0; padding:0; font-family:'IBM Plex Sans',sans-serif; font-size:16px; font-weight:500; color:#1b4dd8; border-bottom:1px solid rgba(27,77,216,0.4)" style-hover="color:#0f1319; border-bottom-color:#0f1319">ask me directly</button>.</p>
+      </div>
+    </section>
   </sc-if>
 
   <sc-if value="{{ showExperience }}" hint-placeholder-val="{{ true }}">
-    <div>
-      <div style="background:#16130d; color:#f2eee6; position:relative; overflow:hidden">
-        <span aria-hidden="true" style="position:absolute; right:clamp(20px,5vw,44px); bottom:-0.28em; font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:300; font-size:clamp(96px,15vw,190px); line-height:0.8; color:rgba(217,167,94,0.15); pointer-events:none; user-select:none; font-feature-settings:'tnum'">III</span>
-        <div style="position:relative; max-width:1120px; margin:0 auto; padding:clamp(38px,5vw,56px) clamp(20px,5vw,44px)">
-          <p style="margin:0 0 10px; font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:#d9a75e">Chapter three</p>
-          <h2 style="font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:300; font-size:clamp(32px,5vw,52px); line-height:1.06; letter-spacing:-0.018em; margin:0 0 16px">Experience</h2>
-          <p style="margin:0; max-width:58ch; font-size:17.5px; color:rgba(242,238,230,0.7)">Twenty years, six roles, one long argument with legacy infrastructure. Open any role for the full detail.</p>
+    <section style="background:#f6f7f9">
+      <div style="max-width:1240px; margin:0 auto; padding:clamp(48px,6vw,84px) clamp(20px,4vw,48px)">
+        <div style="display:flex; align-items:baseline; gap:16px; padding-bottom:18px; border-bottom:1px solid rgba(15,19,25,0.12); margin-bottom:26px">
+          <span style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.14em; color:#1b4dd8">03</span>
+          <h2 style="font-weight:600; font-size:clamp(28px,3.6vw,42px); letter-spacing:-0.032em; margin:0; line-height:1.08">Experience</h2>
         </div>
-      </div>
-      <section style="background:var(--color-bg,#f3f2f2)">
-        <div style="max-width:1120px; margin:0 auto; padding:clamp(24px,4vw,44px) clamp(20px,5vw,44px) clamp(44px,6vw,72px)">
-          <p style="margin:0 0 26px; max-width:74ch; font-size:19px; text-align:justify; hyphens:auto">{{ summary }}</p>
-          <div style="display:flex; flex-wrap:wrap; gap:14px 28px; align-items:baseline; padding:20px 0 24px; border-top:1px solid var(--color-divider,rgba(32,31,29,0.16)); border-bottom:1px solid var(--color-divider,rgba(32,31,29,0.16)); margin-bottom:8px">
-            <span style="flex:0 0 auto; font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:600; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(32,31,29,0.6)">Governance &amp; compliance</span>
-            <div style="flex:1 1 300px; min-width:0; display:flex; flex-wrap:wrap; gap:9px 14px">
-              <sc-for list="{{ frameworks }}" as="f" hint-placeholder-count="8">
-                <span style="font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(32,31,29,0.62); border-bottom:1px solid rgba(182,130,53,0.6); padding-bottom:3px">{{ f }}</span>
-              </sc-for>
-            </div>
-          </div>
-          <div style="display:flex; justify-content:flex-end; gap:14px; margin-bottom:4px">
-            <button type="button" onClick="{{ collapseAll }}" style="cursor:pointer; background:transparent; border:0; padding:6px 0; font-size:10.5px; letter-spacing:0.16em; text-transform:uppercase; color:rgba(32,31,29,0.5); border-bottom:1px solid rgba(182,130,53,0.4)" style-hover="color:#7d5411">Collapse all</button>
-            <button type="button" onClick="{{ expandAll }}" style="cursor:pointer; background:transparent; border:0; padding:6px 0; font-size:10.5px; letter-spacing:0.16em; text-transform:uppercase; color:rgba(32,31,29,0.5); border-bottom:1px solid rgba(182,130,53,0.4)" style-hover="color:#7d5411">Expand all</button>
-          </div>
-          <div style="display:grid; gap:0">
-            <sc-for list="{{ experiences }}" as="exp" hint-placeholder-count="6">
-              <article style="border-bottom:1px solid var(--color-divider,rgba(32,31,29,0.16)); padding:26px 0">
-                <button type="button" onClick="{{ exp.toggle }}" style="width:100%; background:transparent; border:0; padding:0; cursor:pointer; text-align:left; display:flex; flex-wrap:wrap; gap:6px 24px; align-items:center" style-hover="color:#7d5411">
-                  <span style="flex:0 0 auto; min-width:140px; font-size:11.5px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(32,31,29,0.52); font-feature-settings:'tnum'">{{ exp.years }}</span>
-                  <span style="flex:1 1 220px; min-width:0">
-                    <span style="display:block; font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:600; font-size:clamp(22px,2.6vw,26px); line-height:1.14; letter-spacing:-0.01em">{{ exp.title }}</span>
-                    <span style="display:block; font-size:15.5px; color:rgba(32,31,29,0.62); margin-top:4px">{{ exp.company }}</span>
-                  </span>
-                  <span style="flex:0 0 26px; margin-left:auto; display:grid; place-items:center; width:26px; height:26px; border:1px solid rgba(182,130,53,0.45); border-radius:var(--radius-sm,3px); font-family:var(--font-heading,'Cormorant Garamond',serif); font-size:17px; line-height:1; color:var(--color-accent,#b68235)">{{ exp.mark }}</span>
-                </button>
-                <sc-if value="{{ exp.open }}" hint-placeholder-val="{{ true }}">
-                  <div style="margin-top:20px; padding-left:clamp(0px,3.5vw,164px)">
-                    <p style="margin:0 0 18px; max-width:66ch; font-size:17px; color:rgba(32,31,29,0.84); text-align:justify; hyphens:auto">{{ exp.description }}</p>
-                    <ul style="margin:0; padding:0; list-style:none; display:grid; gap:8px; max-width:66ch">
-                      <sc-for list="{{ exp.achievements }}" as="a" hint-placeholder-count="6">
-                        <li style="display:grid; grid-template-columns:18px minmax(0,1fr); gap:10px; font-size:16px; color:rgba(32,31,29,0.72)">
-                          <span style="color:var(--color-accent,#b68235)">—</span>
-                          <span>{{ a }}</span>
-                        </li>
-                      </sc-for>
-                    </ul>
-                  </div>
-                </sc-if>
-              </article>
+        <p style="margin:0 0 28px; max-width:78ch; font-size:18px; line-height:1.64; color:rgba(15,19,25,0.76)">{{ summary }}</p>
+
+        <div style="background:#ffffff; border:1px solid rgba(15,19,25,0.11); border-radius:10px; padding:22px 24px; display:flex; flex-wrap:wrap; gap:14px 28px; align-items:center; margin-bottom:28px">
+          <span style="flex:0 0 auto; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(15,19,25,0.55)">Governance &amp; compliance</span>
+          <div style="flex:1 1 300px; min-width:0; display:flex; flex-wrap:wrap; gap:8px">
+            <sc-for list="{{ frameworks }}" as="f" hint-placeholder-count="8">
+              <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.05em; color:rgba(15,19,25,0.66); background:#f6f7f9; border:1px solid rgba(15,19,25,0.1); border-radius:5px; padding:4px 9px">{{ f }}</span>
             </sc-for>
           </div>
-
-          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr)); gap:40px; padding-top:38px">
-            <div>
-              <h3 style="font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:600; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; margin:0 0 16px; color:rgba(32,31,29,0.6)">Education</h3>
-              <p style="margin:0; font-family:var(--font-heading,'Cormorant Garamond',serif); font-size:24px; line-height:1.2">Wentworth Institute of Technology</p>
-              <p style="margin:7px 0 0; font-size:16px; color:rgba(32,31,29,0.72)">B.S., Computer Networks and Information Systems</p>
-              <p style="margin:3px 0 0; font-size:13px; color:rgba(32,31,29,0.5); font-feature-settings:'tnum'">Boston, Massachusetts · 2007</p>
-            </div>
-            <sc-if value="{{ showCerts }}" hint-placeholder-val="{{ true }}">
-              <div>
-                <h3 style="font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:600; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; margin:0 0 16px; color:rgba(32,31,29,0.6)">Certifications</h3>
-                <ul style="margin:0; padding:0; list-style:none; display:grid; gap:10px">
-                  <sc-for list="{{ certifications }}" as="c" hint-placeholder-count="5">
-                    <li style="font-size:16px; color:rgba(32,31,29,0.78); border-left:2px solid rgba(182,130,53,0.55); padding-left:14px">{{ c }}</li>
-                  </sc-for>
-                </ul>
-              </div>
-            </sc-if>
-          </div>
         </div>
-      </section>
-    </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:16px; margin-bottom:10px">
+          <button type="button" onClick="{{ collapseAll }}" style="cursor:pointer; background:transparent; border:0; padding:6px 0; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.13em; text-transform:uppercase; color:rgba(15,19,25,0.5)" style-hover="color:#1b4dd8">Collapse all</button>
+          <button type="button" onClick="{{ expandAll }}" style="cursor:pointer; background:transparent; border:0; padding:6px 0; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.13em; text-transform:uppercase; color:rgba(15,19,25,0.5)" style-hover="color:#1b4dd8">Expand all</button>
+        </div>
+
+        <div style="display:grid; gap:14px">
+          <sc-for list="{{ experiences }}" as="exp" hint-placeholder-count="6">
+            <article style="background:#ffffff; border:1px solid rgba(15,19,25,0.11); border-radius:12px; padding:clamp(22px,2.6vw,30px)">
+              <button type="button" onClick="{{ exp.toggle }}" style="width:100%; background:transparent; border:0; padding:0; cursor:pointer; text-align:left; display:flex; flex-wrap:wrap; gap:10px 28px; align-items:center">
+                <span style="flex:0 0 auto; min-width:152px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(15,19,25,0.5)">{{ exp.years }}</span>
+                <span style="flex:1 1 240px; min-width:0">
+                  <span style="display:block; font-family:'Archivo',sans-serif; font-weight:600; font-size:clamp(20px,2.3vw,24px); line-height:1.2; letter-spacing:-0.026em">{{ exp.title }}</span>
+                  <span style="display:block; font-size:15.5px; color:rgba(15,19,25,0.6); margin-top:4px">{{ exp.company }}</span>
+                </span>
+                <span style="flex:0 0 28px; margin-left:auto; display:grid; place-items:center; width:28px; height:28px; border:1px solid rgba(15,19,25,0.16); border-radius:7px; font-family:'IBM Plex Mono',monospace; font-size:15px; line-height:1; color:#1b4dd8">{{ exp.mark }}</span>
+              </button>
+              <sc-if value="{{ exp.open }}" hint-placeholder-val="{{ true }}">
+                <div style="margin-top:22px; padding-top:20px; border-top:1px solid rgba(15,19,25,0.09)">
+                  <p style="margin:0 0 18px; max-width:76ch; font-size:16.5px; line-height:1.66; color:rgba(15,19,25,0.8)">{{ exp.description }}</p>
+                  <ul style="margin:0; padding:0; list-style:none; display:grid; gap:10px; max-width:78ch">
+                    <sc-for list="{{ exp.achievements }}" as="a" hint-placeholder-count="6">
+                      <li style="display:grid; grid-template-columns:16px minmax(0,1fr); gap:12px; font-size:16px; line-height:1.58; color:rgba(15,19,25,0.72)">
+                        <span style="color:#1b4dd8; font-family:'IBM Plex Mono',monospace; font-size:13px; padding-top:2px">—</span>
+                        <span>{{ a }}</span>
+                      </li>
+                    </sc-for>
+                  </ul>
+                </div>
+              </sc-if>
+            </article>
+          </sc-for>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:20px; margin-top:26px">
+          <div style="background:#ffffff; border:1px solid rgba(15,19,25,0.11); border-radius:10px; padding:26px">
+            <h3 style="font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; margin:0 0 16px; color:rgba(15,19,25,0.55)">Education</h3>
+            <p style="margin:0; font-family:'Archivo',sans-serif; font-weight:600; font-size:20px; line-height:1.25; letter-spacing:-0.024em">Wentworth Institute of Technology</p>
+            <p style="margin:8px 0 0; font-size:16px; color:rgba(15,19,25,0.7)">B.S., Computer Networks and Information Systems</p>
+            <p style="margin:5px 0 0; font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:rgba(15,19,25,0.5)">Boston, Massachusetts · 2007</p>
+          </div>
+          <sc-if value="{{ showCerts }}" hint-placeholder-val="{{ true }}">
+            <div style="background:#ffffff; border:1px solid rgba(15,19,25,0.11); border-radius:10px; padding:26px">
+              <h3 style="font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; margin:0 0 16px; color:rgba(15,19,25,0.55)">Certifications</h3>
+              <ul style="margin:0; padding:0; list-style:none; display:grid; gap:11px">
+                <sc-for list="{{ certifications }}" as="c" hint-placeholder-count="6">
+                  <li style="{{ c.style }}">{{ c.label }}</li>
+                </sc-for>
+              </ul>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </section>
   </sc-if>
 
   <sc-if value="{{ showSkills }}" hint-placeholder-val="{{ true }}">
-    <div>
-      <div style="background:#16130d; color:#f2eee6; position:relative; overflow:hidden">
-        <span aria-hidden="true" style="position:absolute; right:clamp(20px,5vw,44px); bottom:-0.28em; font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:300; font-size:clamp(96px,15vw,190px); line-height:0.8; color:rgba(217,167,94,0.15); pointer-events:none; user-select:none; font-feature-settings:'tnum'">IV</span>
-        <div style="position:relative; max-width:1120px; margin:0 auto; padding:clamp(38px,5vw,56px) clamp(20px,5vw,44px)">
-          <p style="margin:0 0 10px; font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:#d9a75e">Chapter four</p>
-          <h2 style="font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:300; font-size:clamp(32px,5vw,52px); line-height:1.06; letter-spacing:-0.018em; margin:0 0 16px">Skills</h2>
-          <p style="margin:0; max-width:58ch; font-size:17.5px; color:rgba(242,238,230,0.7)">Things I have used in earnest, not things I have read about.</p>
+    <section style="background:#f6f7f9">
+      <div style="max-width:1240px; margin:0 auto; padding:clamp(48px,6vw,84px) clamp(20px,4vw,48px)">
+        <div style="display:flex; align-items:baseline; gap:16px; padding-bottom:18px; border-bottom:1px solid rgba(15,19,25,0.12); margin-bottom:26px">
+          <span style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.14em; color:#1b4dd8">04</span>
+          <h2 style="font-weight:600; font-size:clamp(28px,3.6vw,42px); letter-spacing:-0.032em; margin:0; line-height:1.08">Capabilities</h2>
         </div>
-      </div>
-      <section style="background:var(--color-bg,#f3f2f2)">
-        <div style="max-width:1120px; margin:0 auto; padding:clamp(30px,4vw,48px) clamp(20px,5vw,44px) clamp(44px,6vw,72px); display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:38px 48px">
+        <p style="margin:0 0 clamp(28px,3.5vw,40px); max-width:64ch; font-size:18px; line-height:1.62; color:rgba(15,19,25,0.72)">Technologies I have delivered in production, not surveyed from a distance.</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:20px">
           <sc-for list="{{ skillGroups }}" as="g" hint-placeholder-count="6">
-            <div>
-              <h3 style="font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:600; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; margin:0 0 15px; padding-bottom:9px; border-bottom:1px solid var(--color-accent,#b68235); color:rgba(32,31,29,0.78)">{{ g.category }}</h3>
-              <ul style="margin:0; padding:0; list-style:none; display:grid; gap:7px">
+            <div style="background:#ffffff; border:1px solid rgba(15,19,25,0.11); border-radius:10px; padding:26px">
+              <h3 style="font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; margin:0 0 16px; padding-bottom:12px; border-bottom:1px solid rgba(15,19,25,0.1); color:#1b4dd8">{{ g.category }}</h3>
+              <ul style="margin:0; padding:0; list-style:none; display:grid; gap:8px">
                 <sc-for list="{{ g.items }}" as="item" hint-placeholder-count="5">
-                  <li style="font-size:16px; color:rgba(32,31,29,0.76)">{{ item }}</li>
+                  <li style="font-size:16px; line-height:1.5; color:rgba(15,19,25,0.76)">{{ item }}</li>
                 </sc-for>
               </ul>
             </div>
           </sc-for>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </sc-if>
 
   <sc-if value="{{ showContact }}" hint-placeholder-val="{{ true }}">
-    <div>
-      <div style="background:#16130d; color:#f2eee6; position:relative; overflow:hidden">
-        <span aria-hidden="true" style="position:absolute; right:clamp(20px,5vw,44px); bottom:-0.28em; font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:300; font-size:clamp(96px,15vw,190px); line-height:0.8; color:rgba(217,167,94,0.15); pointer-events:none; user-select:none; font-feature-settings:'tnum'">V</span>
-        <div style="position:relative; max-width:1120px; margin:0 auto; padding:clamp(38px,5vw,56px) clamp(20px,5vw,44px)">
-          <p style="margin:0 0 10px; font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:#d9a75e">Chapter five</p>
-          <h2 style="font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:300; font-size:clamp(32px,5vw,52px); line-height:1.06; letter-spacing:-0.018em; margin:0 0 16px">Contact</h2>
-          <p style="margin:0; max-width:58ch; font-size:17.5px; color:rgba(242,238,230,0.7)">Hiring, speaking, mentorship, or a technical argument — all welcome. I read everything that comes in.</p>
+    <section style="background:#f6f7f9">
+      <div style="max-width:1240px; margin:0 auto; padding:clamp(48px,6vw,84px) clamp(20px,4vw,48px)">
+        <div style="display:flex; align-items:baseline; gap:16px; padding-bottom:18px; border-bottom:1px solid rgba(15,19,25,0.12); margin-bottom:26px">
+          <span style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.14em; color:#1b4dd8">05</span>
+          <h2 style="font-weight:600; font-size:clamp(28px,3.6vw,42px); letter-spacing:-0.032em; margin:0; line-height:1.08">Contact</h2>
         </div>
-      </div>
-      <section style="background:var(--color-bg,#f3f2f2)">
-        <div style="max-width:1120px; margin:0 auto; padding:clamp(30px,4vw,48px) clamp(20px,5vw,44px) clamp(44px,6vw,72px); display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:44px 56px">
-          <form onSubmit="{{ submit }}" style="display:grid; gap:24px; max-width:470px; align-content:start">
+        <p style="margin:0 0 clamp(28px,3.5vw,40px); max-width:62ch; font-size:18px; line-height:1.62; color:rgba(15,19,25,0.72)">Hiring, speaking, mentorship, or a technical problem worth solving — I read everything that comes in.</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:20px">
+          <form onSubmit="{{ submit }}" style="background:#ffffff; border:1px solid rgba(15,19,25,0.11); border-radius:12px; padding:clamp(24px,3vw,32px); display:grid; gap:20px; align-content:start">
             <label style="display:grid; gap:8px">
-              <span style="font-size:10.5px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(32,31,29,0.55)">Name</span>
-              <input name="name" value="{{ form.name }}" onChange="{{ change }}" required style="background:transparent; border:0; border-bottom:1px solid rgba(32,31,29,0.3); padding:9px 0; font-size:17px; font-family:var(--font-body,'Lora',Georgia,serif); border-radius:0">
+              <span style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.13em; text-transform:uppercase; color:rgba(15,19,25,0.55)">Name</span>
+              <input name="name" value="{{ form.name }}" onChange="{{ change }}" required style="background:#f6f7f9; border:1px solid rgba(15,19,25,0.14); border-radius:7px; padding:11px 13px; font-size:16px; font-family:'IBM Plex Sans',sans-serif" style-focus="border-color:#1b4dd8">
             </label>
             <label style="display:grid; gap:8px">
-              <span style="font-size:10.5px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(32,31,29,0.55)">Email</span>
-              <input name="email" type="email" value="{{ form.email }}" onChange="{{ change }}" required style="background:transparent; border:0; border-bottom:1px solid rgba(32,31,29,0.3); padding:9px 0; font-size:17px; font-family:var(--font-body,'Lora',Georgia,serif); border-radius:0">
+              <span style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.13em; text-transform:uppercase; color:rgba(15,19,25,0.55)">Email</span>
+              <input name="email" type="email" value="{{ form.email }}" onChange="{{ change }}" required style="background:#f6f7f9; border:1px solid rgba(15,19,25,0.14); border-radius:7px; padding:11px 13px; font-size:16px; font-family:'IBM Plex Sans',sans-serif" style-focus="border-color:#1b4dd8">
             </label>
             <label style="display:grid; gap:8px">
-              <span style="font-size:10.5px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(32,31,29,0.55)">Subject</span>
-              <input name="subject" value="{{ form.subject }}" onChange="{{ change }}" style="background:transparent; border:0; border-bottom:1px solid rgba(32,31,29,0.3); padding:9px 0; font-size:17px; font-family:var(--font-body,'Lora',Georgia,serif); border-radius:0">
+              <span style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.13em; text-transform:uppercase; color:rgba(15,19,25,0.55)">Subject</span>
+              <input name="subject" value="{{ form.subject }}" onChange="{{ change }}" style="background:#f6f7f9; border:1px solid rgba(15,19,25,0.14); border-radius:7px; padding:11px 13px; font-size:16px; font-family:'IBM Plex Sans',sans-serif" style-focus="border-color:#1b4dd8">
             </label>
             <label style="display:grid; gap:8px">
-              <span style="font-size:10.5px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(32,31,29,0.55)">Message</span>
-              <textarea name="message" rows="5" value="{{ form.message }}" onChange="{{ change }}" required style="background:transparent; border:1px solid rgba(32,31,29,0.22); border-radius:var(--radius-sm,4px); padding:13px; font-size:17px; font-family:var(--font-body,'Lora',Georgia,serif); resize:vertical"></textarea>
+              <span style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.13em; text-transform:uppercase; color:rgba(15,19,25,0.55)">Message</span>
+              <textarea name="message" rows="5" value="{{ form.message }}" onChange="{{ change }}" required style="background:#f6f7f9; border:1px solid rgba(15,19,25,0.14); border-radius:7px; padding:12px 13px; font-size:16px; font-family:'IBM Plex Sans',sans-serif; resize:vertical" style-focus="border-color:#1b4dd8"></textarea>
             </label>
-            <button type="submit" style="justify-self:start; cursor:pointer; font-family:var(--font-heading,'Cormorant Garamond',serif); font-weight:600; font-size:15px; letter-spacing:0.02em; color:var(--color-accent-700,#7d5411); background:transparent; border:1px solid var(--color-accent,#b68235); border-radius:var(--radius-sm,4px); padding:12px 26px" style-hover="background:rgba(182,130,53,0.12)">Send message</button>
+            <button type="submit" style="justify-self:start; cursor:pointer; font-weight:500; font-size:15px; color:#ffffff; background:#1b4dd8; border:1px solid #1b4dd8; border-radius:7px; padding:12px 26px" style-hover="background:#1740b8; border-color:#1740b8">Send message</button>
           </form>
-          <div>
-            <p style="margin:0 0 26px; font-size:17px; color:rgba(32,31,29,0.8); max-width:42ch">The form opens your own mail client — no tracking, no CRM, no autoresponder. Direct routes below if you prefer.</p>
-            <dl style="margin:0; display:grid; gap:0; border-top:1px solid var(--color-divider,rgba(32,31,29,0.16))">
-              <div style="padding:15px 0; border-bottom:1px solid var(--color-divider,rgba(32,31,29,0.16))">
-                <dt style="font-size:10.5px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(32,31,29,0.5); margin-bottom:5px">Email</dt>
-                <dd style="margin:0; font-size:17px"><a href="mailto:gregoryasnow@gmail.com">gregoryasnow@gmail.com</a></dd>
+          <div style="background:#0f1319; color:#f4f6f8; border-radius:12px; padding:clamp(24px,3vw,32px)">
+            <p style="margin:0 0 24px; font-size:16.5px; line-height:1.62; color:rgba(244,246,248,0.72); max-width:44ch">The form opens your own mail client — no tracking, no CRM, no autoresponder. Direct routes below if you prefer.</p>
+            <dl style="margin:0; display:grid; gap:0; border-top:1px solid rgba(244,246,248,0.14)">
+              <div style="padding:15px 0; border-bottom:1px solid rgba(244,246,248,0.14)">
+                <dt style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(244,246,248,0.5); margin-bottom:6px">Email</dt>
+                <dd style="margin:0; font-size:16.5px"><a href="mailto:gregoryasnow@gmail.com" style="color:#9dbaf9">gregoryasnow@gmail.com</a></dd>
               </div>
-              <div style="padding:15px 0; border-bottom:1px solid var(--color-divider,rgba(32,31,29,0.16))">
-                <dt style="font-size:10.5px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(32,31,29,0.5); margin-bottom:5px">LinkedIn</dt>
-                <dd style="margin:0; font-size:17px"><a href="https://www.linkedin.com/in/grsnow/" target="_blank" rel="noopener">linkedin.com/in/grsnow</a></dd>
+              <div style="padding:15px 0; border-bottom:1px solid rgba(244,246,248,0.14)">
+                <dt style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(244,246,248,0.5); margin-bottom:6px">LinkedIn</dt>
+                <dd style="margin:0; font-size:16.5px"><a href="https://www.linkedin.com/in/grsnow/" target="_blank" rel="noopener" style="color:#9dbaf9">linkedin.com/in/grsnow</a></dd>
               </div>
-              <div style="padding:15px 0; border-bottom:1px solid var(--color-divider,rgba(32,31,29,0.16))">
-                <dt style="font-size:10.5px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(32,31,29,0.5); margin-bottom:5px">GitHub</dt>
-                <dd style="margin:0; font-size:17px"><a href="https://github.com/gregsnownet" target="_blank" rel="noopener">github.com/gregsnownet</a></dd>
+              <div style="padding:15px 0; border-bottom:1px solid rgba(244,246,248,0.14)">
+                <dt style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(244,246,248,0.5); margin-bottom:6px">GitHub</dt>
+                <dd style="margin:0; font-size:16.5px"><a href="https://github.com/gregsnownet" target="_blank" rel="noopener" style="color:#9dbaf9">github.com/gregsnownet</a></dd>
               </div>
-              <div style="padding:15px 0; border-bottom:1px solid var(--color-divider,rgba(32,31,29,0.16))">
-                <dt style="font-size:10.5px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(32,31,29,0.5); margin-bottom:5px">Résumé</dt>
-                <dd style="margin:0; font-size:17px"><a href="/Gregory_Snow_Resume.pdf" download>Download PDF</a></dd>
+              <div style="padding:15px 0; border-bottom:1px solid rgba(244,246,248,0.14)">
+                <dt style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(244,246,248,0.5); margin-bottom:6px">Résumé</dt>
+                <dd style="margin:0; font-size:16.5px"><a href="/Gregory_Snow_Resume.pdf" download style="color:#9dbaf9">Download PDF</a></dd>
               </div>
             </dl>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </sc-if>
 
-  <footer style="background:#16130d; color:#f2eee6">
-    <div style="max-width:1120px; margin:0 auto; padding:clamp(32px,4vw,44px) clamp(20px,5vw,44px); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:20px 40px">
-      <div>
-        <p style="margin:0 0 8px; font-family:var(--font-heading,'Cormorant Garamond',serif); font-size:22px; color:#f2eee6">Colophon</p>
-        <p style="margin:0; font-size:15px; color:rgba(242,238,230,0.6); max-width:52ch">Set in Cormorant Garamond and Lora. Written, built, and deployed by me — React on AWS, with an AI pair and no template. San Diego, California.</p>
-      </div>
-      <span style="font-size:10.5px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(242,238,230,0.44); font-feature-settings:'tnum'">gregsnow.net · MMXXVI</span>
+  <footer style="background:#0f1319; color:#f4f6f8">
+    <div style="max-width:1240px; margin:0 auto; padding:clamp(30px,4vw,42px) clamp(20px,4vw,48px); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px 40px">
+      <span style="font-size:15px; color:rgba(244,246,248,0.6)">Gregory Snow — Enterprise IT Solutions Architect · San Diego, California</span>
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(244,246,248,0.42)">gregsnow.net · 2026</span>
     </div>
   </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#b68235&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#b68235&quot;,&quot;#c9973f&quot;,&quot;#a8622c&quot;,&quot;#8f8f5c&quot;],&quot;section&quot;:&quot;Look&quot;},&quot;tabbedNav&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Structure&quot;},&quot;showCertifications&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Structure&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#1b4dd8&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#1b4dd8&quot;,&quot;#0f766e&quot;,&quot;#4f46e5&quot;,&quot;#b23a1f&quot;],&quot;section&quot;:&quot;Look&quot;},&quot;tabbedNav&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Structure&quot;},&quot;showCertifications&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Structure&quot;}}">
 const PROJECTS = [
   {
     title: 'sdclinic.ai',
-    status: 'Pre-launch',
+    status: 'Pilot open',
+    url: 'https://sdclinic.ai',
+    urlLabel: 'sdclinic.ai',
     slot: 'shot-sdclinic',
-    shotWidth: '300px',
-    shotAspect: '16 / 10',
+    shotWidth: '380px',
+    shotAspect: '3158 / 1520',
+    shotSrc: 'assets/shot-sdclinic.png',
+    shotAlt: 'The sdclinic.ai home page, showing the encounters view with the billing auditor agent and its denial-risk findings',
     shotHint: 'Drop a sdclinic.ai screenshot',
-    idea: 'Small medical practices lose real money to billing errors and denied claims nobody has time to chase.',
-    description: 'A clinic-operations product concept built around three AI agents — a billing auditor, a scheduling assistant, and a claims-denial handler — plus the marketing site, the security and compliance pages, and an animated product walkthrough I authored end to end. Contact intake runs through API Gateway and Lambda into an encrypted S3 bucket; the AWS footprint is defined in Terraform with a HIPAA-minded posture from the first commit.',
-    outcome: 'Concept to a publishable, compliance-reviewed site with a working intake pipeline — solo.',
+    idea: 'California chiropractic practices carry the documentation and compliance load of a hospital with the staff of a small business.',
+    description: 'A vertical AI platform now in pilot with San Diego County practices: ambient SOAP charting, denial-aware claims handling, AI scheduling, and service recommendations, delivered bilingually in English and Spanish. Compliance was an architectural requirement, not a page — HIPAA, CMIA, California Board of Chiropractic Examiners, and AB 3030 all shaped the design. Contact intake runs through API Gateway and Lambda into encrypted storage, with the AWS footprint defined in Terraform.',
+    outcome: 'Concept to a live, compliance-reviewed product with a working intake pipeline — designed, built, and deployed solo.',
     stack: ['React', 'AWS Lambda', 'API Gateway', 'Terraform', 'Amplify', 'Claude']
   },
   {
@@ -362,23 +355,25 @@ const PROJECTS = [
     url: 'https://www.moderatepopulist.org',
     urlLabel: 'moderatepopulist.org',
     slot: 'shot-moderate-populist',
-    shotWidth: '300px',
-    shotAspect: '16 / 10',
+    shotWidth: '380px',
+    shotAspect: '2504 / 1568',
+    shotSrc: 'assets/shot-moderate-populist.png',
+    shotAlt: 'The Moderate Populist front page, showing the common-ground headline and the issue statistics',
     shotHint: 'Drop a Moderate Populist screenshot',
-    idea: 'Political argument online is cheap; usable civic tools are not. I wanted a site that helps people act rather than shout.',
-    description: 'A full Next.js publication and toolset: an issues library with a monthly spotlight, a "where do you stand" stance quiz that routes readers to matching conversation scripts, find-your-representative lookups with call and email templates, and a printable pocket card. Content is modelled as data rather than pages, with authentication, a newsletter endpoint, DynamoDB, and SES behind it.',
-    outcome: 'Three design revisions and a full content expansion shipped in months of evenings, not years.',
+    idea: 'Civic tools should help people act, not argue. I wanted a platform that turns opinion into participation.',
+    description: 'A full Next.js civic almanac: 26 sourced issues each opening on measured common ground, an eight-question stance quiz that needs no account and routes readers to matching talking points, a solutions library, and a biweekly dispatch. Content is modelled as data rather than pages, with authentication, a newsletter endpoint, DynamoDB, and SES behind it — and a deliberate no-tracking, no-corporate-donor posture built into the architecture.',
+    outcome: 'Live and expanding: 26 issues mapped, three design revisions, built in months of evenings.',
     stack: ['Next.js', 'React', 'TypeScript', 'DynamoDB', 'SES', 'Tailwind']
   },
   {
     title: 'Wine Reader',
     status: 'Working build',
     slot: 'shot-wine-reader',
-    shotWidth: '190px',
+    shotWidth: '200px',
     shotAspect: '9 / 16',
     shotHint: 'Drop a Wine Reader screen',
     idea: 'Point a phone at a wine label and have the bottle catalogued before you set it down.',
-    description: 'A SwiftUI iOS app that runs Apple Vision OCR on a bottle label and parses the raw text into structured fields — vintage, varietal, alcohol, volume, country, region, price — then pre-fills an editable entry and syncs the collection to Firebase with the photograph and a confidence score. Recognition runs on-device, so it works offline and costs nothing per scan.',
+    description: 'A SwiftUI iOS app that runs Apple Vision OCR on a bottle label and parses the raw text into structured fields — vintage, varietal, alcohol, volume, country, region, price — then pre-fills an editable entry and syncs the collection to Firebase with the photograph and a confidence score. Recognition runs on-device, so it works offline at no per-scan cost.',
     outcome: 'Replaced a failing paid-API approach with on-device recognition: instant, offline, free.',
     stack: ['Swift', 'SwiftUI', 'Apple Vision OCR', 'Firebase']
   },
@@ -386,50 +381,50 @@ const PROJECTS = [
     title: 'Notes & Reminders',
     status: 'In testing',
     slot: 'shot-notes-reminders',
-    shotWidth: '190px',
+    shotWidth: '200px',
     shotAspect: '9 / 16',
     shotHint: 'Drop a Notes & Reminders screen',
     idea: 'One capture system for notes, goals, calls, and trips — without renting four apps to hold it.',
-    description: 'A SwiftUI app with cloud sync and a security model I designed deliberately: Keychain-backed credentials, field encryption, input validation, network-security checks, and Firestore rules under test. Beyond notes it handles goals, lists, itineraries with location search, holiday awareness, call history, and a scheduled-notification engine.',
-    outcome: 'Fifty-plus Swift files of working app — and a much sharper sense of what mobile teams are up against.',
+    description: 'A SwiftUI app with cloud sync and a deliberately engineered security model: Keychain-backed credentials, field encryption, input validation, network-security checks, and Firestore rules under test. Beyond notes it handles goals, lists, itineraries with location search, holiday awareness, call history, and a scheduled-notification engine.',
+    outcome: 'Fifty-plus Swift files in production testing, and a sharper view of what mobile teams face.',
     stack: ['Swift', 'SwiftUI', 'Firestore', 'Keychain', 'MapKit']
   },
   {
     title: 'Chess Tutor',
     status: 'Prototype',
     slot: 'shot-chess-tutor',
-    shotWidth: '190px',
+    shotWidth: '200px',
     shotAspect: '9 / 16',
     shotHint: 'Drop a Chess Tutor screen',
     idea: 'Teach the game while you play it, instead of making the beginner read first.',
     description: 'An iOS chess app where the AI opponent is also the teaching device: full rule and move validation, a search-and-evaluation engine with capture prioritisation and positional weighting, hints on demand, and long-press explanations of any piece\u2019s movement and special rules.',
-    outcome: 'A clean study in game logic and AI evaluation, built as an exercise in learning Swift by shipping.',
+    outcome: 'A focused study in game logic and AI evaluation, built by shipping rather than reading.',
     stack: ['Swift', 'SwiftUI', 'MVVM', 'Minimax evaluation']
   },
   {
     title: 'AI Recipe Book',
-    status: 'In ideation',
-    idea: 'Cook from what is already in the house — a recipe book that reasons about your pantry, not your search terms.',
-    description: 'Currently a sketch and a repository. I am still working through the model choice, the ingredient-substitution logic, and whether it earns its place as an app at all or belongs inside a kitchen surface I already use, before I write the first screen.',
-    outcome: 'Deliberately unbuilt. Not every idea should survive the whiteboard.',
-    stack: ['Concept', 'LLM prompt design', 'Undecided']
+    status: 'In design',
+    idea: 'Cook from what is already in the house — a recipe engine that reasons about your pantry, not your search terms.',
+    description: 'Currently a specification and a repository. I am working through the model choice, the ingredient-substitution logic, and whether it earns its place as a standalone app or belongs inside a kitchen surface people already use, before the first screen gets built.',
+    outcome: 'Deliberately unbuilt. Judgment about what not to build is part of the discipline.',
+    stack: ['Concept', 'LLM prompt design', 'Architecture in review']
   }
 ];
 
 const ACCOMPLISHMENTS = [
   'Technical Lead for a 90+ person team delivering IT solutions across OCONUS Navy Enterprise Networks.',
-  'Brought generative AI into real engineering delivery — design, automation, and documentation — on a program where nothing ships unreviewed.',
-  'Built the strategy and architecture enabling Navy M365 and Azure services in OCONUS regions.',
-  'Architected secure hybrid cloud for federal agencies and modernized legacy estates into platforms teams can actually maintain.',
-  'Ran "Tier Zero" clinical systems for a Level I trauma center, where uptime is measured in patient care.',
-  'Managed global infrastructure of 600+ servers across 16 sites, including a 6TB public folder migration and a full Exchange modernization.'
+  'Established generative AI as a governed part of engineering delivery — design, automation, and documentation — on a program where nothing ships unreviewed.',
+  'Architected the strategy enabling Navy M365 and Azure Government services across OCONUS regions.',
+  'Delivered secure hybrid cloud for federal agencies and modernized legacy estates into platforms teams can maintain.',
+  'Sustained "Tier Zero" clinical systems for a Level I trauma center, where uptime is measured in patient care.',
+  'Operated global infrastructure of 600+ servers across 16 sites, including a 6TB migration and full Exchange modernization.'
 ];
 
 const GOALS = [
-  { title: 'AI in regulated environments', description: 'Make AI-assisted engineering a defensible, auditable practice inside government and enterprise IT — not a shadow tool.' },
-  { title: 'Architecture that ships', description: 'Keep closing the gap between the diagram and the deployed system by building alongside the teams I lead.' },
-  { title: 'Hybrid cloud, hard places', description: 'Extend secure Azure and M365 capability into constrained and disconnected environments.' },
-  { title: 'Engineers, not resources', description: 'Grow technical people into architects — mentorship, real ownership, and career paths that reward depth.' }
+  { title: 'AI at enterprise scale', description: 'Make AI-accelerated engineering a governed, auditable practice inside regulated IT — measurable, defensible, and repeatable.' },
+  { title: 'Architecture that ships', description: 'Keep closing the distance between the design and the deployed system by building alongside the teams I lead.' },
+  { title: 'Cloud in hard places', description: 'Extend secure Azure and M365 capability into constrained, disconnected, and mission-critical environments.' },
+  { title: 'Engineers into architects', description: 'Grow technical people through real ownership, mentorship, and career paths that reward depth.' }
 ];
 
 const EXPERIENCES = [
@@ -442,12 +437,12 @@ const EXPERIENCES = [
       'Serve as senior technical lead across Active Directory, PKI, Exchange, MECM, storage, and messaging services, and as escalation point for complex, high-risk engineering and operational issues',
       'Use generative AI tools to expedite engineering solution development, automation, and documentation delivery',
       'Define infrastructure modernization strategies and technical roadmaps; brief government stakeholders on solution recommendations, architectural risk, and technology investment options',
-      'Architect secure solutions aligned with NIST SP 800-53, RMF, and DISA STIG requirements, supporting accreditation, audit, and continuous-monitoring activities in classified environments',
-      'Support Microsoft cloud and hybrid identity initiatives spanning Azure Government and GCC High services',
+      'Architect secure solutions aligned with NIST SP 800-53, RMF, and DISA STIG requirements, supporting accreditation, audit, and continuous-monitoring activities',
+      'Lead Microsoft cloud and hybrid identity initiatives spanning Azure Government and GCC High services',
       'Champion automation and Infrastructure-as-Code practices, using PowerShell-driven builds and configuration management to standardize deployments and reduce delivery time and configuration drift',
       'Engineer secure server baseline builds, including STIG hardening, Group Policy engineering, and PKI certificate validation infrastructure for DoD PKI integration',
       'Lead onsite and remote installation and upgrade of domain controllers, file, backup, and MECM infrastructure across OCONUS Naval sites',
-      'Mentor and train the server engineering team through design reviews, coaching, and knowledge sharing; review and approve enterprise solutions prior to deployment',
+      'Mentor and develop the server engineering team through design reviews, coaching, and knowledge sharing; review and approve enterprise solutions prior to deployment',
       'Represent OCONUS interests to the Navy program office and serve as IT functional lead for recruiting systems engineers and architects'
     ]
   },
@@ -468,7 +463,7 @@ const EXPERIENCES = [
     title: 'Senior Systems Engineer',
     company: 'Boston Medical Center',
     years: 'Oct 2014 — Jul 2017',
-    description: 'Responsible for the health and reliability of \u201cTier Zero\u201d applications in an always-on healthcare environment, and point of contact for all Microsoft solutions including Active Directory, Exchange, Lync, PKI, TMG, and ADFS.',
+    description: 'Responsible for the health and reliability of "Tier Zero" applications in an always-on healthcare environment, and point of contact for all Microsoft solutions including Active Directory, Exchange, Lync, PKI, TMG, and ADFS.',
     achievements: [
       'Deployed and supported servers for patient-facing clinical applications, partnering with EMR vendors to ensure uptime for patient-critical systems on a 24x7 on-call rotation',
       'Deployed ADFS federation establishing secure trust with external cloud providers',
@@ -523,38 +518,39 @@ const EXPERIENCES = [
 ];
 
 const SKILL_GROUPS = [
-  { category: 'AI & Development', items: ['Claude, ChatGPT, GitHub Copilot', 'AI-assisted solution design', 'React, Next.js, TypeScript', 'Swift & SwiftUI', 'PowerShell automation', 'Terraform & IaC', 'Git and GitHub workflows'] },
-  { category: 'Cloud & Infrastructure', items: ['Azure Government / GCC High', 'Microsoft Azure & M365', 'Amazon Web Services', 'Hybrid cloud architecture', 'VMware ESXi', 'Windows Server 2008–2019'] },
+  { category: 'AI & Development', items: ['Claude, ChatGPT, GitHub Copilot', 'AI-accelerated solution design', 'React, Next.js, TypeScript', 'Swift & SwiftUI', 'PowerShell automation', 'Terraform & Infrastructure-as-Code', 'Git and GitHub workflows'] },
+  { category: 'Cloud & Architecture', items: ['Azure Solutions Architecture', 'Azure Government / GCC High', 'Microsoft Azure & M365', 'Amazon Web Services', 'Hybrid cloud design', 'VMware ESXi', 'Windows Server 2008\u20132019'] },
   { category: 'Identity & Security', items: ['Active Directory', 'DoD PKI & smart-card MFA', 'ADFS & SAML federation', 'Zero Trust & segmentation', 'NIST 800-53 / 800-171, RMF', 'DISA STIG & CMMC readiness', '802.1x authentication', 'HIPAA, PCI, DFARS'] },
-  { category: 'Messaging & Endpoints', items: ['Exchange Server 2003–2019', 'MECM / SCCM', 'SharePoint Server', 'Mobile device management'] },
+  { category: 'Messaging & Endpoints', items: ['Exchange Server 2003\u20132019', 'MECM / SCCM', 'SharePoint Server', 'Mobile device management'] },
   { category: 'Networking & Continuity', items: ['DNS, DHCP, TCP/IP', 'CheckPoint firewall', 'Cisco Unified Call Manager', 'NetApp, 3PAR, EMC storage', 'CommVault & Enterprise Vault', 'Disaster recovery planning'] },
   { category: 'Leadership', items: ['Technical leadership of 90+ person teams', 'Solution roadmaps & scoping', 'Executive and government briefings', 'Stakeholder management', 'Change management', 'Mentorship & talent development'] }
 ];
 
 const CERTIFICATIONS = [
-  'CASP+ — CompTIA Advanced Security Practitioner',
-  'Microsoft Certified: Azure Administrator Associate',
-  'AWS Certified Solutions Architect — Associate',
-  'MCITP — Windows Server 2008, 2012, 2016',
-  'VMware Certified Professional'
+  { label: 'Microsoft Certified: Azure Solutions Architect Expert', featured: true },
+  { label: 'CASP+ \u2014 CompTIA Advanced Security Practitioner' },
+  { label: 'Microsoft Certified: Azure Administrator Associate' },
+  { label: 'AWS Certified Solutions Architect \u2014 Associate' },
+  { label: 'MCITP \u2014 Windows Server 2008, 2012, 2016' },
+  { label: 'VMware Certified Professional' }
 ];
 
 const FACTS = [
-  { label: 'Years in IT', value: 'Twenty' },
-  { label: 'Clearance', value: 'Top Secret / SCI, active' },
+  { label: 'Discipline', value: 'Enterprise architecture' },
+  { label: 'Certification', value: 'Azure Solutions Architect Expert' },
   { label: 'Current focus', value: 'Navy Enterprise Networks' },
   { label: 'Based in', value: 'San Diego, California' }
 ];
 
-const SUMMARY = 'Enterprise infrastructure architect and technical leader with twenty years designing, modernizing, and operating mission-critical Microsoft environments across defense, healthcare, legal, and professional services. I deliver secure infrastructure in classified and unclassified DoD environments, lead and mentor engineering teams, define technology roadmaps, advise executive and government stakeholders, and translate mission requirements into solutions that are secure, scalable, and actually supportable.';
+const SUMMARY = 'Enterprise IT Solutions Architect and technical leader with twenty years designing, modernizing, and operating mission-critical Microsoft and cloud environments across defense, healthcare, legal, and professional services. I deliver secure infrastructure in demanding regulated environments, lead and mentor engineering teams, define technology roadmaps, advise executive and government stakeholders, and translate mission requirements into solutions that are secure, scalable, and supportable.';
 
-const FRAMEWORKS = ['NIST SP 800-53', 'NIST SP 800-171', 'RMF', 'DISA STIG', 'CMMC readiness', 'Zero Trust & segmentation', 'DFARS', 'HIPAA / PCI'];
+const FRAMEWORKS = ['NIST SP 800-53', 'NIST SP 800-171', 'RMF', 'DISA STIG', 'CMMC readiness', 'Zero Trust', 'DFARS', 'HIPAA / PCI'];
 
 const TABS = [
   { key: 'about', label: 'About' },
   { key: 'projects', label: 'Projects' },
   { key: 'experience', label: 'Experience' },
-  { key: 'skills', label: 'Skills' },
+  { key: 'skills', label: 'Capabilities' },
   { key: 'contact', label: 'Contact' }
 ];
 
@@ -565,16 +561,16 @@ class Component extends DCLogic {
     form: { name: '', email: '', subject: '', message: '' }
   };
 
-  allOpen = () => this.setState({ openRoles: EXPERIENCES.map((_, i) => i) });
-  allClosed = () => this.setState({ openRoles: [] });
-
   go = (key) => () => {
     this.setState({ tab: key });
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  allOpen = () => this.setState({ openRoles: EXPERIENCES.map((_, i) => i) });
+  allClosed = () => this.setState({ openRoles: [] });
+
   renderVals() {
-    const accent = this.props.accentColor || '#b68235';
+    const accent = this.props.accentColor || '#1b4dd8';
     const tabbed = this.props.tabbedNav !== false;
     const active = this.state.tab;
     const shows = {};
@@ -586,14 +582,18 @@ class Component extends DCLogic {
         label: t.label,
         go: this.go(t.key),
         style: [
-          'cursor:pointer', 'background:transparent', 'border:0', 'padding:22px 13px',
-          "font-family:var(--font-heading,'Cormorant Garamond',serif)", 'font-size:17px', 'letter-spacing:0.02em',
-          on(t.key) ? 'color:#f2eee6' : 'color:rgba(242,238,230,0.52)',
+          'cursor:pointer', 'background:transparent', 'border:0', 'padding:9px 14px',
+          'border-radius:7px', "font-family:'IBM Plex Sans',sans-serif", 'font-size:14.5px', 'font-weight:500',
+          on(t.key) ? 'color:#ffffff' : 'color:rgba(244,246,248,0.58)',
+          on(t.key) ? 'background:rgba(244,246,248,0.1)' : 'background:transparent',
           on(t.key) ? 'box-shadow:inset 0 -2px 0 ' + accent : 'box-shadow:none'
         ].join(';')
       })),
       goProjects: this.go('projects'),
+      goContact: this.go('contact'),
       facts: FACTS,
+      summary: SUMMARY,
+      frameworks: FRAMEWORKS,
       accomplishments: ACCOMPLISHMENTS.map((text, i) => ({ n: String(i + 1).padStart(2, '0'), text })),
       goals: GOALS,
       projects: PROJECTS.map((p, i) => ({
@@ -601,9 +601,14 @@ class Component extends DCLogic {
         n: String(i + 1).padStart(2, '0'),
         hasShot: !!p.slot,
         hasLink: !!p.url,
-        plateStyle: 'width:' + (p.shotWidth || '300px') + ';max-width:100%;aspect-ratio:' + (p.shotAspect || '16 / 10'),
-        statusStyle: 'font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;white-space:nowrap;padding:4px 11px;border-radius:var(--radius-sm,4px);color:' +
-          (p.status === 'In ideation' ? 'rgba(32,31,29,0.55);border:1px dashed rgba(32,31,29,0.35)' : 'var(--color-accent-700,#7d5411);border:1px solid ' + accent)
+        shotSrc: p.shotSrc || '',
+        shotAlt: p.shotAlt || '',
+        shotStyle: 'width:' + (p.shotWidth || '320px') + ';max-width:100%;aspect-ratio:' + (p.shotAspect || '16 / 10') +
+          ';border:1px solid rgba(15,19,25,0.12);border-radius:10px;overflow:hidden;background:#f6f7f9',
+        statusStyle: "font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap;padding:5px 10px;border-radius:5px;" +
+          (p.status === 'In design'
+            ? 'color:rgba(15,19,25,0.55);border:1px dashed rgba(15,19,25,0.3);background:transparent'
+            : 'color:' + accent + ';border:1px solid ' + accent + '33;background:' + accent + '0f')
       })),
       experiences: EXPERIENCES.map((e, i) => {
         const open = this.state.openRoles.indexOf(i) !== -1;
@@ -620,11 +625,13 @@ class Component extends DCLogic {
       }),
       expandAll: this.allOpen,
       collapseAll: this.allClosed,
-      allExpanded: this.state.openRoles.length === EXPERIENCES.length,
       skillGroups: SKILL_GROUPS,
-      certifications: CERTIFICATIONS,
-      summary: SUMMARY,
-      frameworks: FRAMEWORKS,
+      certifications: CERTIFICATIONS.map(c => ({
+        label: c.label,
+        style: c.featured
+          ? 'font-size:16px;line-height:1.45;font-weight:600;color:#0f1319;border-left:2px solid ' + accent + ';padding:2px 0 2px 14px'
+          : 'font-size:16px;line-height:1.45;color:rgba(15,19,25,0.72);border-left:2px solid rgba(15,19,25,0.12);padding:2px 0 2px 14px'
+      })),
       showCerts: this.props.showCertifications !== false,
       showAbout: shows.about,
       showProjects: shows.projects,

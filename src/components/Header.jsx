@@ -1,7 +1,7 @@
 import React from 'react';
 import { SITE, TABS } from '../content/site';
 
-/** Persistent, sticky. Active tab is a gold underline — never a fill. */
+/** Persistent, sticky. Active tab is a tinted pill with an accent underline. */
 export default function Header({ tab, onNavigate }) {
   return (
     <header className="header">

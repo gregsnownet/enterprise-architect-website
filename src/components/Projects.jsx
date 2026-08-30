@@ -1,74 +1,73 @@
 import React from 'react';
-import { PROJECTS, SITE } from '../content/site';
+import { PROJECTS } from '../content/site';
 import SHOTS from '../content/shots';
 
-export default function Projects() {
+export default function Projects({ onGoToContact }) {
   return (
-    <section className="section">
-      <div className="wrap section__inner section__inner--tight-top">
-        <div className="projects">
-          {PROJECTS.map((project, i) => {
-            const shot = project.slot ? SHOTS[project.slot] : null;
-            const ideation = project.status === 'In ideation';
+    <div>
+      <div className="projects">
+        {PROJECTS.map((project, i) => {
+          const shot = project.slot ? SHOTS[project.slot] : null;
+          const inDesign = project.status === 'In design';
 
-            return (
-              <article className="project" key={project.title}>
-                <span className="project__n">{String(i + 1).padStart(2, '0')}</span>
-
-                <div className="project__body">
-                  <div className="project__head">
+          return (
+            <article className="card project" key={project.title}>
+              <div className="project__body">
+                <div className="project__head">
+                  <div className="project__ident">
+                    <span className="project__n">{String(i + 1).padStart(2, '0')}</span>
                     <h3 className="project__title">{project.title}</h3>
-                    <span
-                      className={`project__status${ideation ? ' project__status--ideation' : ''}`}
-                    >
-                      {project.status}
-                    </span>
                   </div>
-
-                  <p className="project__idea">{project.idea}</p>
-                  <p className="project__description">{project.description}</p>
-                  <p className="project__outcome">{project.outcome}</p>
-
-                  <div className="project__stack">
-                    {project.stack.map((tech) => (
-                      <span className="stroke-tag" key={tech}>
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  {project.url && (
-                    <p className="project__link">
-                      <a href={project.url} target="_blank" rel="noopener noreferrer">
-                        {project.urlLabel}
-                      </a>
-                      <span className="project__link-mark" aria-hidden="true">
-                        &#8599;
-                      </span>
-                    </p>
-                  )}
+                  <span
+                    className={`project__status${inDesign ? ' project__status--design' : ''}`}
+                  >
+                    {project.status}
+                  </span>
                 </div>
 
-                {shot && (
-                  <div className="project__shot">
-                    <div
-                      className="plate project__plate"
-                      style={{ width: project.shotWidth, aspectRatio: project.shotAspect }}
-                    >
-                      <img src={shot} alt={project.shotAlt} loading="lazy" />
-                    </div>
-                  </div>
-                )}
-              </article>
-            );
-          })}
-        </div>
+                <p className="project__idea">{project.idea}</p>
+                <p className="project__description">{project.description}</p>
+                <p className="project__outcome">{project.outcome}</p>
 
-        <p className="projects__closing">
-          More in the workshop. For the technical detail on any of these,{' '}
-          <a href={`mailto:${SITE.email}`}>ask me directly</a>.
-        </p>
+                <div className="project__stack">
+                  {project.stack.map((tech) => (
+                    <span className="chip" key={tech}>
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                {project.url && (
+                  <p className="project__link">
+                    <a href={project.url} target="_blank" rel="noopener noreferrer">
+                      {project.urlLabel} &#8599;
+                    </a>
+                  </p>
+                )}
+              </div>
+
+              {shot && (
+                <div className="project__shot">
+                  <div
+                    className="plate"
+                    style={{ width: project.shotWidth, aspectRatio: project.shotAspect }}
+                  >
+                    <img src={shot} alt={project.shotAlt} loading="lazy" />
+                  </div>
+                </div>
+              )}
+            </article>
+          );
+        })}
       </div>
-    </section>
+
+      <p className="projects__closing">
+        For the technical detail on any of these,{' '}
+        <button type="button" className="linklike" onClick={onGoToContact}>
+          ask me directly
+        </button>
+        .
+      </p>
+    </div>
   );
 }

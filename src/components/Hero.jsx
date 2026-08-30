@@ -1,13 +1,11 @@
 import React from 'react';
 import { FACTS, HERO, SITE } from '../content/site';
 
-/** Persistent. The ghost monogram is decoration and stays out of the a11y tree. */
+/** Persistent. The blueprint grid and cobalt glow are decoration only. */
 export default function Hero({ onNavigate }) {
   return (
     <section className="hero">
-      <span className="hero__ghost" aria-hidden="true">
-        {SITE.monogram}
-      </span>
+      <span className="hero__glow" aria-hidden="true" />
 
       <div className="wrap hero__main">
         <div className="hero__lede">
@@ -15,10 +13,10 @@ export default function Hero({ onNavigate }) {
           <h1 className="hero__headline">{HERO.headline}</h1>
           <p className="hero__text">{HERO.lead}</p>
           <div className="hero__actions">
-            <a className="btn btn--gold-on-dark" href="#/projects" onClick={onNavigate}>
+            <a className="btn btn--primary" href="#/projects" onClick={onNavigate}>
               {HERO.primaryCta}
             </a>
-            <a className="btn btn--paper-on-dark" href={`mailto:${SITE.email}`}>
+            <a className="btn btn--ghost-on-dark" href={`mailto:${SITE.email}`}>
               {HERO.secondaryCta}
             </a>
           </div>
@@ -34,9 +32,9 @@ export default function Hero({ onNavigate }) {
         </dl>
       </div>
 
-      <div className="hero__strip">
+      <div className="hero__proof">
         <div className="wrap">
-          {HERO.strip.map((item) => (
+          {HERO.proof.map((item) => (
             <span key={item}>{item}</span>
           ))}
         </div>

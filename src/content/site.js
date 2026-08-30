@@ -3,104 +3,119 @@
  *
  * Every string here is lifted verbatim from the design handoff
  * (design_handoff_site_refresh/design-reference/Gregory Snow Site.dc.html).
- * It is final, copy-edited content reconciled against the 2026 resume —
- * do not paraphrase or regenerate it. Content is static data, never state.
+ * It is final, copy-edited content — do not paraphrase or regenerate it.
+ * Content is static data, never state.
+ *
+ * Two removals the handoff asks us to respect, so nobody "fixes" them back
+ * from the resume: no clearance information anywhere, and no cheeky taglines.
  */
 
 export const SITE = {
   name: 'Gregory Snow',
-  role: 'Solution Architect · San Diego',
+  role: 'Enterprise IT Solutions Architect',
   monogram: 'GS',
   email: 'gregoryasnow@gmail.com',
   domain: 'gregsnow.net',
-  year: 'MMXXVI'
+  year: '2026'
 };
 
 export const TABS = [
-  { key: 'about', label: 'About', numeral: 'I', chapter: 'Chapter one' },
-  { key: 'projects', label: 'Projects', numeral: 'II', chapter: 'Chapter two' },
-  { key: 'experience', label: 'Experience', numeral: 'III', chapter: 'Chapter three' },
-  { key: 'skills', label: 'Skills', numeral: 'IV', chapter: 'Chapter four' },
-  { key: 'contact', label: 'Contact', numeral: 'V', chapter: 'Chapter five' }
+  { key: 'about', label: 'About', numeral: '01' },
+  { key: 'projects', label: 'Projects', numeral: '02' },
+  { key: 'experience', label: 'Experience', numeral: '03' },
+  { key: 'skills', label: 'Capabilities', numeral: '04' },
+  { key: 'contact', label: 'Contact', numeral: '05' }
 ];
 
 export const STANDFIRSTS = {
   about: null,
   projects:
-    'Side projects from the past several months — each one a problem I actually had, built with an AI pair, taken as far as it deserved to go. One of them is deliberately still an idea.',
-  experience:
-    'Twenty years, six roles, one long argument with legacy infrastructure. Open any role for the full detail.',
-  skills: 'Things I have used in earnest, not things I have read about.',
+    'Applications and platforms I designed, built, and deployed over the past several months — each one AI-accelerated from concept to working software. The last is still in design, on purpose.',
+  experience: null,
+  skills: 'Technologies I have delivered in production, not surveyed from a distance.',
   contact:
-    'Hiring, speaking, mentorship, or a technical argument — all welcome. I read everything that comes in.'
+    'Hiring, speaking, mentorship, or a technical problem worth solving — I read everything that comes in.'
 };
 
 export const HERO = {
-  kicker: 'Enterprise architecture · Navy Enterprise Networks · AI-built software',
-  headline: 'I architect enterprise systems — and lately I build the software myself.',
+  kicker: 'Enterprise architecture · Cloud · AI-accelerated delivery',
+  headline: 'Enterprise systems that move at mission speed.',
   lead:
-    'Twenty years designing IT for defense, healthcare, and legal organizations. Today I lead technical delivery for a 90-person team on Navy Enterprise Networks, and I use AI coding tools daily to take an idea from whiteboard to deployed software in days rather than quarters.',
-  primaryCta: 'Six projects, most built with AI',
-  secondaryCta: 'Get in touch',
-  strip: ['32.7157° N, 117.1611° W', 'Twenty years in IT', 'Ships code on weekends']
+    'I am an Enterprise IT Solutions Architect with twenty years designing, securing, and modernizing mission-critical infrastructure for defense, healthcare, and legal organizations. Today I lead technical delivery for a 90-person team on Navy Enterprise Networks, using AI-accelerated engineering to carry solutions from concept to production in days.',
+  primaryCta: 'View the work',
+  secondaryCta: 'Start a conversation',
+  proof: ['Twenty years enterprise IT', '90+ person delivery team', 'Azure Solutions Architect Expert']
 };
 
 export const FACTS = [
-  { label: 'Years in IT', value: 'Twenty' },
-  { label: 'Clearance', value: 'Top Secret / SCI, active' },
+  { label: 'Discipline', value: 'Enterprise architecture' },
+  { label: 'Certification', value: 'Azure Solutions Architect Expert' },
   { label: 'Current focus', value: 'Navy Enterprise Networks' },
   { label: 'Based in', value: 'San Diego, California' }
 ];
 
 export const ABOUT_PARAGRAPHS = [
-  'I started as a systems analyst racking servers and I never stopped being hands-on. That is the through-line: I can hold an enterprise architecture in my head and still open a terminal. Over twenty years I have carried Windows Server, Active Directory, PKI, Exchange, and Azure estates through migrations, audits, and outages in places where downtime is measured in patient care or mission readiness.',
-  'What changed in the last two years is speed. I use Claude, Copilot, and ChatGPT the way I once used a lab: to draft solution designs, generate and review automation, pressure-test architecture decisions, and turn engineering documentation around in an afternoon. My team ships faster because the boring sixty percent is now a conversation. I am careful about it — AI drafts, engineers own, and nothing reaches a production Navy network without a person who can defend every line of it.',
-  'I also build my own software now, which I did not do five years ago: iOS apps, web platforms, cloud infrastructure. It has made me a better architect. Once you have shipped and maintained an application yourself, you write very different requirements for the people who do it at scale.'
+  'I translate mission requirements into architecture that is secure, scalable, and genuinely supportable. Twenty years in, the through-line is that I have never stopped being hands-on — I can hold an enterprise architecture in my head and still open a terminal. I have carried Windows Server, Active Directory, PKI, Exchange, and Azure estates through migrations, audits, and outages in environments where downtime is measured in patient care or mission readiness.',
+  'What changed in the last two years is velocity. I use Claude, Copilot, and ChatGPT the way I once used a lab: to draft solution designs, generate and review automation, pressure-test architecture decisions, and turn engineering documentation around in an afternoon. My team delivers faster because the mechanical work is now a conversation. The discipline matters as much as the speed — AI drafts, engineers own, and nothing reaches a production Navy network without a person who can defend every line of it.',
+  'I build software myself: iOS applications, web platforms, cloud infrastructure. It has made me a better architect. Once you have shipped and maintained an application end to end, you write sharper requirements for the teams who do it at scale.'
 ];
+
+/* A deliberate emphasis: Greg asked for the Azure Solutions Architect Expert
+   certification to be highlighted. Keep it prominent. */
+export const CERT_CALLOUT = {
+  kicker: 'Lead certification',
+  title: 'Microsoft Certified: Azure Solutions Architect Expert',
+  body:
+    'The expert-level Microsoft credential for designing infrastructure, identity, security, and governance on Azure — the discipline behind the Navy’s Azure Government and GCC High deployments I architect today.'
+};
 
 export const ACCOMPLISHMENTS = [
   'Technical Lead for a 90+ person team delivering IT solutions across OCONUS Navy Enterprise Networks.',
-  'Brought generative AI into real engineering delivery — design, automation, and documentation — on a program where nothing ships unreviewed.',
-  'Built the strategy and architecture enabling Navy M365 and Azure services in OCONUS regions.',
-  'Architected secure hybrid cloud for federal agencies and modernized legacy estates into platforms teams can actually maintain.',
-  'Ran "Tier Zero" clinical systems for a Level I trauma center, where uptime is measured in patient care.',
-  'Managed global infrastructure of 600+ servers across 16 sites, including a 6TB public folder migration and a full Exchange modernization.'
+  'Established generative AI as a governed part of engineering delivery — design, automation, and documentation — on a program where nothing ships unreviewed.',
+  'Architected the strategy enabling Navy M365 and Azure Government services across OCONUS regions.',
+  'Delivered secure hybrid cloud for federal agencies and modernized legacy estates into platforms teams can maintain.',
+  'Sustained "Tier Zero" clinical systems for a Level I trauma center, where uptime is measured in patient care.',
+  'Operated global infrastructure of 600+ servers across 16 sites, including a 6TB migration and full Exchange modernization.'
 ];
 
 export const GOALS = [
   {
-    title: 'AI in regulated environments',
+    title: 'AI at enterprise scale',
     description:
-      'Make AI-assisted engineering a defensible, auditable practice inside government and enterprise IT — not a shadow tool.'
+      'Make AI-accelerated engineering a governed, auditable practice inside regulated IT — measurable, defensible, and repeatable.'
   },
   {
     title: 'Architecture that ships',
     description:
-      'Keep closing the gap between the diagram and the deployed system by building alongside the teams I lead.'
+      'Keep closing the distance between the design and the deployed system by building alongside the teams I lead.'
   },
   {
-    title: 'Hybrid cloud, hard places',
-    description: 'Extend secure Azure and M365 capability into constrained and disconnected environments.'
-  },
-  {
-    title: 'Engineers, not resources',
+    title: 'Cloud in hard places',
     description:
-      'Grow technical people into architects — mentorship, real ownership, and career paths that reward depth.'
+      'Extend secure Azure and M365 capability into constrained, disconnected, and mission-critical environments.'
+  },
+  {
+    title: 'Engineers into architects',
+    description: 'Grow technical people through real ownership, mentorship, and career paths that reward depth.'
   }
 ];
 
 export const PROJECTS = [
   {
     title: 'sdclinic.ai',
-    status: 'Pre-launch',
+    status: 'Pilot open',
+    url: 'https://sdclinic.ai',
+    urlLabel: 'sdclinic.ai',
     slot: 'shot-sdclinic',
-    shotWidth: '300px',
-    shotAspect: '16 / 10',
-    shotAlt: 'The sdclinic.ai marketing site, showing the three-agent clinic operations product',
-    idea: 'Small medical practices lose real money to billing errors and denied claims nobody has time to chase.',
+    shotWidth: '380px',
+    shotAspect: '3158 / 1520',
+    shotAlt:
+      'The sdclinic.ai home page, showing the encounters view with the billing auditor agent and its denial-risk findings',
+    idea: 'California chiropractic practices carry the documentation and compliance load of a hospital with the staff of a small business.',
     description:
-      'A clinic-operations product concept built around three AI agents — a billing auditor, a scheduling assistant, and a claims-denial handler — plus the marketing site, the security and compliance pages, and an animated product walkthrough I authored end to end. Contact intake runs through API Gateway and Lambda into an encrypted S3 bucket; the AWS footprint is defined in Terraform with a HIPAA-minded posture from the first commit.',
-    outcome: 'Concept to a publishable, compliance-reviewed site with a working intake pipeline — solo.',
+      'A vertical AI platform now in pilot with San Diego County practices: ambient SOAP charting, denial-aware claims handling, AI scheduling, and service recommendations, delivered bilingually in English and Spanish. Compliance was an architectural requirement, not a page — HIPAA, CMIA, California Board of Chiropractic Examiners, and AB 3030 all shaped the design. Contact intake runs through API Gateway and Lambda into encrypted storage, with the AWS footprint defined in Terraform.',
+    outcome:
+      'Concept to a live, compliance-reviewed product with a working intake pipeline — designed, built, and deployed solo.',
     stack: ['React', 'AWS Lambda', 'API Gateway', 'Terraform', 'Amplify', 'Claude']
   },
   {
@@ -109,26 +124,26 @@ export const PROJECTS = [
     url: 'https://www.moderatepopulist.org',
     urlLabel: 'moderatepopulist.org',
     slot: 'shot-moderate-populist',
-    shotWidth: '300px',
-    shotAspect: '16 / 10',
-    shotAlt: 'The Moderate Populist home page, showing the issues library and monthly spotlight',
-    idea: 'Political argument online is cheap; usable civic tools are not. I wanted a site that helps people act rather than shout.',
+    shotWidth: '380px',
+    shotAspect: '2504 / 1568',
+    shotAlt: 'The Moderate Populist front page, showing the common-ground headline and the issue statistics',
+    idea: 'Civic tools should help people act, not argue. I wanted a platform that turns opinion into participation.',
     description:
-      'A full Next.js publication and toolset: an issues library with a monthly spotlight, a "where do you stand" stance quiz that routes readers to matching conversation scripts, find-your-representative lookups with call and email templates, and a printable pocket card. Content is modelled as data rather than pages, with authentication, a newsletter endpoint, DynamoDB, and SES behind it.',
-    outcome: 'Three design revisions and a full content expansion shipped in months of evenings, not years.',
+      'A full Next.js civic almanac: 26 sourced issues each opening on measured common ground, an eight-question stance quiz that needs no account and routes readers to matching talking points, a solutions library, and a biweekly dispatch. Content is modelled as data rather than pages, with authentication, a newsletter endpoint, DynamoDB, and SES behind it — and a deliberate no-tracking, no-corporate-donor posture built into the architecture.',
+    outcome: 'Live and expanding: 26 issues mapped, three design revisions, built in months of evenings.',
     stack: ['Next.js', 'React', 'TypeScript', 'DynamoDB', 'SES', 'Tailwind']
   },
   {
     title: 'Wine Reader',
     status: 'Working build',
     slot: 'shot-wine-reader',
-    shotWidth: '190px',
+    shotWidth: '200px',
     shotAspect: '9 / 16',
     shotAlt:
       'The Wine Reader iOS app, showing the cellar list with two catalogued bottles and their varietal, region, and vintage',
     idea: 'Point a phone at a wine label and have the bottle catalogued before you set it down.',
     description:
-      'A SwiftUI iOS app that runs Apple Vision OCR on a bottle label and parses the raw text into structured fields — vintage, varietal, alcohol, volume, country, region, price — then pre-fills an editable entry and syncs the collection to Firebase with the photograph and a confidence score. Recognition runs on-device, so it works offline and costs nothing per scan.',
+      'A SwiftUI iOS app that runs Apple Vision OCR on a bottle label and parses the raw text into structured fields — vintage, varietal, alcohol, volume, country, region, price — then pre-fills an editable entry and syncs the collection to Firebase with the photograph and a confidence score. Recognition runs on-device, so it works offline at no per-scan cost.',
     outcome: 'Replaced a failing paid-API approach with on-device recognition: instant, offline, free.',
     stack: ['Swift', 'SwiftUI', 'Apple Vision OCR', 'Firebase']
   },
@@ -136,44 +151,45 @@ export const PROJECTS = [
     title: 'Notes & Reminders',
     status: 'In testing',
     slot: 'shot-notes-reminders',
-    shotWidth: '190px',
+    shotWidth: '200px',
     shotAspect: '9 / 16',
     shotAlt:
       'The Notes & Reminders iOS app, showing the Library screen with Reminders, Notes, Lists, Goals, Travel, and Birthdays above a set of smart lists',
     idea: 'One capture system for notes, goals, calls, and trips — without renting four apps to hold it.',
     description:
-      'A SwiftUI app with cloud sync and a security model I designed deliberately: Keychain-backed credentials, field encryption, input validation, network-security checks, and Firestore rules under test. Beyond notes it handles goals, lists, itineraries with location search, holiday awareness, call history, and a scheduled-notification engine.',
-    outcome: 'Fifty-plus Swift files of working app — and a much sharper sense of what mobile teams are up against.',
+      'A SwiftUI app with cloud sync and a deliberately engineered security model: Keychain-backed credentials, field encryption, input validation, network-security checks, and Firestore rules under test. Beyond notes it handles goals, lists, itineraries with location search, holiday awareness, call history, and a scheduled-notification engine.',
+    outcome: 'Fifty-plus Swift files in production testing, and a sharper view of what mobile teams face.',
     stack: ['Swift', 'SwiftUI', 'Firestore', 'Keychain', 'MapKit']
   },
   {
     title: 'Chess Tutor',
     status: 'Prototype',
     slot: 'shot-chess-tutor',
-    shotWidth: '190px',
+    shotWidth: '200px',
     shotAspect: '9 / 16',
     shotAlt:
       'The Chess Tutor iOS app, showing the board at the opening position with a prompt to move and an explanation of the Open Game',
     idea: 'Teach the game while you play it, instead of making the beginner read first.',
     description:
       'An iOS chess app where the AI opponent is also the teaching device: full rule and move validation, a search-and-evaluation engine with capture prioritisation and positional weighting, hints on demand, and long-press explanations of any piece’s movement and special rules.',
-    outcome: 'A clean study in game logic and AI evaluation, built as an exercise in learning Swift by shipping.',
+    outcome: 'A focused study in game logic and AI evaluation, built by shipping rather than reading.',
     stack: ['Swift', 'SwiftUI', 'MVVM', 'Minimax evaluation']
   },
   {
-    // Deliberately has no screenshot plate — an empty frame would contradict the point.
+    // No plate: this is the "In design" entry, and an empty frame would
+    // contradict the point.
     title: 'AI Recipe Book',
-    status: 'In ideation',
-    idea: 'Cook from what is already in the house — a recipe book that reasons about your pantry, not your search terms.',
+    status: 'In design',
+    idea: 'Cook from what is already in the house — a recipe engine that reasons about your pantry, not your search terms.',
     description:
-      'Currently a sketch and a repository. I am still working through the model choice, the ingredient-substitution logic, and whether it earns its place as an app at all or belongs inside a kitchen surface I already use, before I write the first screen.',
-    outcome: 'Deliberately unbuilt. Not every idea should survive the whiteboard.',
-    stack: ['Concept', 'LLM prompt design', 'Undecided']
+      'Currently a specification and a repository. I am working through the model choice, the ingredient-substitution logic, and whether it earns its place as a standalone app or belongs inside a kitchen surface people already use, before the first screen gets built.',
+    outcome: 'Deliberately unbuilt. Judgment about what not to build is part of the discipline.',
+    stack: ['Concept', 'LLM prompt design', 'Architecture in review']
   }
 ];
 
 export const SUMMARY =
-  'Enterprise infrastructure architect and technical leader with twenty years designing, modernizing, and operating mission-critical Microsoft environments across defense, healthcare, legal, and professional services. I deliver secure infrastructure in classified and unclassified DoD environments, lead and mentor engineering teams, define technology roadmaps, advise executive and government stakeholders, and translate mission requirements into solutions that are secure, scalable, and actually supportable.';
+  'Enterprise IT Solutions Architect and technical leader with twenty years designing, modernizing, and operating mission-critical Microsoft and cloud environments across defense, healthcare, legal, and professional services. I deliver secure infrastructure in demanding regulated environments, lead and mentor engineering teams, define technology roadmaps, advise executive and government stakeholders, and translate mission requirements into solutions that are secure, scalable, and supportable.';
 
 export const FRAMEWORKS = [
   'NIST SP 800-53',
@@ -181,7 +197,7 @@ export const FRAMEWORKS = [
   'RMF',
   'DISA STIG',
   'CMMC readiness',
-  'Zero Trust & segmentation',
+  'Zero Trust',
   'DFARS',
   'HIPAA / PCI'
 ];
@@ -197,12 +213,12 @@ export const EXPERIENCES = [
       'Serve as senior technical lead across Active Directory, PKI, Exchange, MECM, storage, and messaging services, and as escalation point for complex, high-risk engineering and operational issues',
       'Use generative AI tools to expedite engineering solution development, automation, and documentation delivery',
       'Define infrastructure modernization strategies and technical roadmaps; brief government stakeholders on solution recommendations, architectural risk, and technology investment options',
-      'Architect secure solutions aligned with NIST SP 800-53, RMF, and DISA STIG requirements, supporting accreditation, audit, and continuous-monitoring activities in classified environments',
-      'Support Microsoft cloud and hybrid identity initiatives spanning Azure Government and GCC High services',
+      'Architect secure solutions aligned with NIST SP 800-53, RMF, and DISA STIG requirements, supporting accreditation, audit, and continuous-monitoring activities',
+      'Lead Microsoft cloud and hybrid identity initiatives spanning Azure Government and GCC High services',
       'Champion automation and Infrastructure-as-Code practices, using PowerShell-driven builds and configuration management to standardize deployments and reduce delivery time and configuration drift',
       'Engineer secure server baseline builds, including STIG hardening, Group Policy engineering, and PKI certificate validation infrastructure for DoD PKI integration',
       'Lead onsite and remote installation and upgrade of domain controllers, file, backup, and MECM infrastructure across OCONUS Naval sites',
-      'Mentor and train the server engineering team through design reviews, coaching, and knowledge sharing; review and approve enterprise solutions prior to deployment',
+      'Mentor and develop the server engineering team through design reviews, coaching, and knowledge sharing; review and approve enterprise solutions prior to deployment',
       'Represent OCONUS interests to the Navy program office and serve as IT functional lead for recruiting systems engineers and architects'
     ]
   },
@@ -225,7 +241,7 @@ export const EXPERIENCES = [
     company: 'Boston Medical Center',
     years: 'Oct 2014 — Jul 2017',
     description:
-      'Responsible for the health and reliability of “Tier Zero” applications in an always-on healthcare environment, and point of contact for all Microsoft solutions including Active Directory, Exchange, Lync, PKI, TMG, and ADFS.',
+      'Responsible for the health and reliability of "Tier Zero" applications in an always-on healthcare environment, and point of contact for all Microsoft solutions including Active Directory, Exchange, Lync, PKI, TMG, and ADFS.',
     achievements: [
       'Deployed and supported servers for patient-facing clinical applications, partnering with EMR vendors to ensure uptime for patient-critical systems on a 24x7 on-call rotation',
       'Deployed ADFS federation establishing secure trust with external cloud providers',
@@ -289,12 +305,12 @@ export const EDUCATION = {
 };
 
 export const CERTIFICATIONS = [
-  'CASP+ — CompTIA Advanced Security Practitioner',
-  'Microsoft Certified: Azure Solutions Architect Expert',
-  'Microsoft Certified: Azure Administrator Associate',
-  'AWS Certified Solutions Architect — Associate',
-  'MCITP — Windows Server 2008, 2012, 2016',
-  'VMware Certified Professional'
+  { label: 'Microsoft Certified: Azure Solutions Architect Expert', featured: true },
+  { label: 'CASP+ — CompTIA Advanced Security Practitioner' },
+  { label: 'Microsoft Certified: Azure Administrator Associate' },
+  { label: 'AWS Certified Solutions Architect — Associate' },
+  { label: 'MCITP — Windows Server 2008, 2012, 2016' },
+  { label: 'VMware Certified Professional' }
 ];
 
 export const SKILL_GROUPS = [
@@ -302,21 +318,22 @@ export const SKILL_GROUPS = [
     category: 'AI & Development',
     items: [
       'Claude, ChatGPT, GitHub Copilot',
-      'AI-assisted solution design',
+      'AI-accelerated solution design',
       'React, Next.js, TypeScript',
       'Swift & SwiftUI',
       'PowerShell automation',
-      'Terraform & IaC',
+      'Terraform & Infrastructure-as-Code',
       'Git and GitHub workflows'
     ]
   },
   {
-    category: 'Cloud & Infrastructure',
+    category: 'Cloud & Architecture',
     items: [
+      'Azure Solutions Architecture',
       'Azure Government / GCC High',
       'Microsoft Azure & M365',
       'Amazon Web Services',
-      'Hybrid cloud architecture',
+      'Hybrid cloud design',
       'VMware ESXi',
       'Windows Server 2008–2019'
     ]
@@ -373,5 +390,4 @@ export const CONTACT = {
   ]
 };
 
-export const COLOPHON =
-  'Set in Cormorant Garamond and Lora. Written, built, and deployed by me — React on AWS, with an AI pair and no template. San Diego, California.';
+export const FOOTER_TEXT = 'Gregory Snow — Enterprise IT Solutions Architect · San Diego, California';

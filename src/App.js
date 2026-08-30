@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 
 import Header from './components/Header';
 import Hero from './components/Hero';
-import Band from './components/Band';
+import SectionHead from './components/SectionHead';
 import About from './components/About';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
@@ -44,15 +44,20 @@ export default function App() {
 
   useEffect(() => {
     const { label } = TABS.find((t) => t.key === tab);
-    document.title = `${label} · ${SITE.name} — Solution Architect`;
+    document.title = `${label} · ${SITE.name} — ${SITE.role}`;
   }, [tab]);
 
   /* The only motion on the site, so it is the only thing gated on the
      reduced-motion preference. */
-  const onNavigate = useCallback(() => {
+  const scrollToTop = useCallback(() => {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
   }, []);
+
+  const goToContact = useCallback(() => {
+    window.location.hash = '#/contact';
+    scrollToTop();
+  }, [scrollToTop]);
 
   const meta = TABS.find((t) => t.key === tab);
   const Section = SECTIONS[tab];
@@ -62,16 +67,21 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Header tab={tab} onNavigate={onNavigate} />
+      <Header tab={tab} onNavigate={scrollToTop} />
       <main id="main" tabIndex={-1}>
-        <Hero onNavigate={onNavigate} />
-        <Band
-          numeral={meta.numeral}
-          chapter={meta.chapter}
-          title={meta.label}
-          standfirst={STANDFIRSTS[tab]}
-        />
-        <Section />
+        <Hero onNavigate={scrollToTop} />
+        <section className="section">
+          <div className="wrap section__inner">
+            <SectionHead
+              numeral={meta.numeral}
+              title={meta.label}
+              standfirst={STANDFIRSTS[tab]}
+            />
+            <div className="section__body">
+              <Section onGoToContact={goToContact} />
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </div>

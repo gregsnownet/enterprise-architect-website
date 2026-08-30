@@ -1,36 +1,46 @@
 /* ==========================================================================
-   Classical — tokens and global ground.
-   Warm near-black + paper + a single gold. Color is stroke, never fill:
-   no gradients, no filled accent surfaces, no shadows.
+   Tokens and global ground.
+
+   Engineered, not decorative: dark chrome, light content, one cobalt accent.
+   Cards are bordered, never shadowed — there are no box-shadows in this design.
    ========================================================================== */
 
 :root {
   /* Ground */
-  --paper: #f3f2f2;             /* content ground */
-  --surface: #eae9e9;           /* plate mat */
-  --ink: #201f1d;               /* body text on paper */
-  --dark: #16130d;              /* bands, header, hero, footer, body bg */
-  --paper-on-dark: #f2eee6;     /* text on dark */
+  --ink: #0f1319;          /* body text; dark chrome background */
+  --ground: #f6f7f9;       /* page ground; input fills; chip fills */
+  --surface: #ffffff;      /* cards */
+  --on-dark: #f4f6f8;      /* text on dark */
 
-  /* Accent — one gold, three steps */
-  --gold: #b68235;              /* rules, borders, numerals, underlines */
-  --gold-deep: #7d5411;         /* accent-colored text on paper (contrast-safe) */
-  --gold-light: #d9a75e;        /* accent text and kickers on dark */
+  /* Accent — one cobalt */
+  --accent: #1b4dd8;       /* primary fill, links, rules, mono labels, numerals */
+  --accent-hover: #1740b8; /* pressed/hover on filled buttons */
+  --accent-on-dark: #7fa2f5; /* hero kicker */
+  --link-on-dark: #9dbaf9;   /* links inside dark panels — #1b4dd8 fails contrast there */
 
-  /* Hairlines */
-  --divider: rgba(32, 31, 29, 0.16);
-  --divider-light: rgba(32, 31, 29, 0.12);
-  --divider-on-dark: rgba(242, 238, 230, 0.14);
+  /* Lines */
+  --border: rgba(15, 19, 25, 0.11);       /* card borders */
+  --rule: rgba(15, 19, 25, 0.12);         /* section header rules, plate borders */
+  --rule-soft: rgba(15, 19, 25, 0.09);    /* inner list and panel rules */
+  --border-on-dark: rgba(244, 246, 248, 0.14);
+  --grid-line: rgba(244, 246, 248, 0.045); /* hero blueprint grid */
 
   /* Type */
-  --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-body: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-display: 'Archivo', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
   /* Frame */
-  --measure: 1120px;
-  --gutter: clamp(20px, 5vw, 44px);
-  --radius-sm: 3px;
-  --radius: 4px;
+  --measure: 1240px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --section-pad: clamp(48px, 6vw, 84px);
+
+  /* Radius */
+  --r-chip: 5px;
+  --r-mono: 6px;
+  --r-control: 7px;
+  --r-card: 10px;
+  --r-card-lg: 12px;
 }
 
 *,
@@ -41,26 +51,23 @@
 
 body {
   margin: 0;
-  /* Dark so overscroll shows near-black, not white. */
-  background: var(--dark);
+  /* Dark so overscroll shows the chrome colour, not white. */
+  background: var(--ink);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.7;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 a {
-  color: var(--gold-deep);
+  color: var(--accent);
   text-decoration: none;
-  text-underline-offset: 3px;
 }
 
 a:hover {
   color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--gold);
 }
 
 img {
@@ -77,25 +84,25 @@ button {
 
 input::placeholder,
 textarea::placeholder {
-  color: rgba(32, 31, 29, 0.38);
+  color: rgba(15, 19, 25, 0.38);
 }
 
 ::selection {
-  background: rgba(182, 130, 53, 0.3);
+  background: rgba(27, 77, 216, 0.16);
 }
 
-/* Themed focus only — never the browser's blue ring, and never on mouse. */
+/* Themed focus only — never the browser default, and never on mouse. */
 :focus {
   outline: none;
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
-/* The one piece of motion on the site is the scroll-to-top on tab change,
-   handled in JS and gated on this same preference. */
+/* The only motion is the scroll-to-top on tab change, handled in JS and
+   gated on this same preference. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

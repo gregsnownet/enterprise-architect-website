@@ -1,32 +1,46 @@
 # gregsnow.net
 
-The personal site of Gregory Snow — Solution Architect, San Diego. A Create
-React App build deployed continuously to AWS Amplify Hosting.
+The personal site of Gregory Snow — Enterprise IT Solutions Architect, San
+Diego. A Create React App build deployed continuously to AWS Amplify Hosting.
 
 ## Design
 
-The site follows **Classical**, an editorial design system: Cormorant Garamond
-display type over Lora body copy, justified prose, hairline rules carrying the
-structure, and accent color applied as **stroke — never fill**. Each section
-opens with a *colophon band* — a full-bleed warm near-black strip with a gold
-roman numeral ghosted behind the title — then drops to paper ground. That
-dark/light rhythm is the design; don't lighten the bands.
+Engineered, not decorative. Three type roles do the work:
 
-Three rules worth restating, because breaking them is how the look erodes:
+- **Archivo** (500/600/700) — headlines, card titles, fact values. Set tight:
+  negative tracking from `-0.02em` to `-0.035em`.
+- **IBM Plex Sans** (400/500/600) — all body copy and buttons.
+- **IBM Plex Mono** (400/500) — every label, kicker, status tag, date, stack
+  chip, and number. **This is the signal that carries "technical" — never
+  substitute the sans for it.**
 
-- **Color is stroke.** No filled buttons, no tinted cards, no gradients, no
-  shadows. The only large fills are paper (`#f3f2f2`) and near-black (`#16130d`).
-- **No component library and no sans-serif.** Bold is never used — weight caps
-  at Cormorant 600, and emphasis comes from italics and size.
-- **Five sections.** About, Projects, Experience, Skills, Contact. An earlier
-  version had eight; that was the problem.
+Structural rules worth restating, because breaking them is how the look erodes:
 
-The full specification lives in
-[`design_handoff_site_refresh/README.md`](design_handoff_site_refresh/README.md),
-with the design system's own guide and token sheet beside it in
-`design-reference/`. That folder is reference only — `support.js` and
-`image-slot.js` are prototype runtime and must never ship (nothing outside
-`src/` and `public/` is bundled, so they can't).
+- **One accent, cobalt `#1b4dd8`.** Fill on primary buttons and the monogram,
+  text on outcomes and links, 1px rules elsewhere. No second accent.
+- **Dark chrome, light content.** Header, hero, the contact panel, and the
+  footer are near-black `#0f1319`; everything else is white cards on a cool
+  `#f6f7f9` ground.
+- **Cards are bordered, not shadowed.** There are no box-shadows in this design.
+- **Numbered sections.** Each section header is a mono accent numeral (`01`–`05`)
+  beside the title, over a hairline rule.
+- **Five sections.** About, Projects, Experience, Capabilities, Contact.
+
+Two content removals to respect, so nobody restores them from the resume:
+**no clearance information anywhere**, and **no cheeky taglines**. Copy is
+direct and forward-looking.
+
+> An earlier iteration of this refresh used a serif editorial style
+> ("Classical" — Cormorant Garamond and Lora, gold `#b68235`, dark colophon
+> bands with roman numerals). **That direction was rejected** for reading slow
+> and considered rather than fast and technical. If you find notes describing
+> it, they are obsolete.
+
+The full specification is in
+[`design_handoff_site_refresh/README.md`](design_handoff_site_refresh/README.md).
+That folder is reference only — `support.js` and `image-slot.js` are prototype
+runtime and must never ship (nothing outside `src/` and `public/` is bundled,
+so they can't).
 
 ## Layout
 
@@ -38,10 +52,10 @@ with the design system's own guide and token sheet beside it in
 | `src/content/shots.js` | Project screenshot map (see `src/assets/README.md`) |
 | `src/index.css` | Design tokens and global ground |
 | `src/styles/site.css` | Every component style |
-| `amplify.yml` | Build spec and security/cache headers |
+| `amplify.yml` | Build spec (note: the Amplify Console's stored buildSpec currently overrides this — see DEPLOYMENT.md) |
 
-Content is static module data, never state. The only state on the site is the
-active tab, the open Experience rows, and the contact form's fields.
+Content is static module data, never state. The only state is the active tab,
+the open Experience rows, and the contact form's fields.
 
 ## Develop
 
@@ -58,5 +72,5 @@ are shareable and deep-linkable without a server-side rewrite.
 
 Push to `main`; Amplify builds and deploys. Run the pre-publish checklist in
 [DEPLOYMENT.md](DEPLOYMENT.md) first — especially the two items that have
-regressed before: all six Experience roles expanded on first paint (39 bullets),
-and the résumé PDF actually present in `public/`.
+regressed before: all six Experience roles expanded on first paint (39
+bullets), and the résumé PDF actually reachable in production.

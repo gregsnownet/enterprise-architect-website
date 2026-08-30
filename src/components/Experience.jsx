@@ -13,95 +13,91 @@ export default function Experience() {
     setOpenRoles((open) => (open.includes(i) ? open.filter((x) => x !== i) : open.concat(i)));
 
   return (
-    <section className="section">
-      <div className="wrap section__inner section__inner--tight-top">
-        <p className="experience__summary">{SUMMARY}</p>
+    <div>
+      <p className="experience__summary">{SUMMARY}</p>
 
-        <div className="frameworks">
-          <span className="frameworks__label">Governance &amp; compliance</span>
-          <div className="frameworks__list">
-            {FRAMEWORKS.map((framework) => (
-              <span className="stroke-tag" key={framework}>
-                {framework}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="roles__controls">
-          <button type="button" className="roles__control" onClick={() => setOpenRoles([])}>
-            Collapse all
-          </button>
-          <button
-            type="button"
-            className="roles__control"
-            onClick={() => setOpenRoles(allIndices())}
-          >
-            Expand all
-          </button>
-        </div>
-
-        <div className="roles">
-          {EXPERIENCES.map((role, i) => {
-            const open = openRoles.includes(i);
-            const panelId = `role-panel-${i}`;
-
-            return (
-              <article className="role" key={`${role.company}-${role.years}`}>
-                <button
-                  type="button"
-                  className="role__trigger"
-                  onClick={() => toggle(i)}
-                  aria-expanded={open}
-                  aria-controls={panelId}
-                >
-                  <span className="role__years">{role.years}</span>
-                  <span className="role__identity">
-                    <span className="role__title">{role.title}</span>
-                    <span className="role__company">{role.company}</span>
-                  </span>
-                  <span className="role__marker" aria-hidden="true">
-                    {open ? '−' : '+'}
-                  </span>
-                </button>
-
-                {open && (
-                  <div className="role__panel" id={panelId}>
-                    <p className="role__description">{role.description}</p>
-                    <ul className="role__achievements">
-                      {role.achievements.map((achievement) => (
-                        <li className="role__achievement" key={achievement.slice(0, 40)}>
-                          <span className="role__dash" aria-hidden="true">
-                            &mdash;
-                          </span>
-                          <span>{achievement}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </article>
-            );
-          })}
-        </div>
-
-        <div className="credentials">
-          <div>
-            <h3 className="label">Education</h3>
-            <p className="credentials__school">{EDUCATION.school}</p>
-            <p className="credentials__degree">{EDUCATION.degree}</p>
-            <p className="credentials__where">{EDUCATION.where}</p>
-          </div>
-          <div>
-            <h3 className="label">Certifications</h3>
-            <ul className="certifications">
-              {CERTIFICATIONS.map((certification) => (
-                <li key={certification}>{certification}</li>
-              ))}
-            </ul>
-          </div>
+      <div className="card frameworks">
+        <span className="frameworks__label">Governance &amp; compliance</span>
+        <div className="frameworks__list">
+          {FRAMEWORKS.map((framework) => (
+            <span className="chip" key={framework}>
+              {framework}
+            </span>
+          ))}
         </div>
       </div>
-    </section>
+
+      <div className="roles__controls">
+        <button type="button" className="roles__control" onClick={() => setOpenRoles([])}>
+          Collapse all
+        </button>
+        <button type="button" className="roles__control" onClick={() => setOpenRoles(allIndices())}>
+          Expand all
+        </button>
+      </div>
+
+      <div className="roles">
+        {EXPERIENCES.map((role, i) => {
+          const open = openRoles.includes(i);
+          const panelId = `role-panel-${i}`;
+
+          return (
+            <article className="card role" key={`${role.company}-${role.years}`}>
+              <button
+                type="button"
+                className="role__trigger"
+                onClick={() => toggle(i)}
+                aria-expanded={open}
+                aria-controls={panelId}
+              >
+                <span className="role__years">{role.years}</span>
+                <span className="role__identity">
+                  <span className="role__title">{role.title}</span>
+                  <span className="role__company">{role.company}</span>
+                </span>
+                <span className="role__marker" aria-hidden="true">
+                  {open ? '−' : '+'}
+                </span>
+              </button>
+
+              {open && (
+                <div className="role__panel" id={panelId}>
+                  <p className="role__description">{role.description}</p>
+                  <ul className="role__achievements">
+                    {role.achievements.map((achievement) => (
+                      <li className="role__achievement" key={achievement.slice(0, 40)}>
+                        <span className="role__dash" aria-hidden="true">
+                          &mdash;
+                        </span>
+                        <span>{achievement}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </article>
+          );
+        })}
+      </div>
+
+      <div className="credentials">
+        <div className="card credentials__card">
+          <h3 className="label">Education</h3>
+          <p className="credentials__school">{EDUCATION.school}</p>
+          <p className="credentials__degree">{EDUCATION.degree}</p>
+          <p className="credentials__where">{EDUCATION.where}</p>
+        </div>
+        <div className="card credentials__card">
+          <h3 className="label">Certifications</h3>
+          <ul className="certifications">
+            {CERTIFICATIONS.map((cert) => (
+              <li key={cert.label} className={cert.featured ? 'is-featured' : undefined}>
+                {cert.label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
   );
 }

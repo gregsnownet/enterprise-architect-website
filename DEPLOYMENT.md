@@ -99,9 +99,30 @@ needs no configuration for this.
 
 `public/_redirects` and `public/rewrites.json` are leftovers from an earlier
 Netlify-style setup; Amplify Hosting does not read redirect rules from the build
-output, so they do nothing either way. If you ever switch to path routing
-(`/projects`), add the rule by hand in **Amplify Console → Rewrites and
-redirects**: source `/<*>`, target `/index.html`, type **404-200**.
+output, so they do nothing either way.
+
+The app's real rewrite rules live in **Amplify Console → Rewrites and
+redirects**. There is now exactly one:
+
+| Source | Target | Type |
+| --- | --- | --- |
+| `/<*>` | `/index.html` | **404-200** |
+
+Because it is 404-200 it fires only when a file genuinely does not exist, so it
+can never shadow a real asset — and it still covers path routing if you ever
+switch to it.
+
+**A second rule was removed, and must not come back.** It was an unconditional
+200 rewrite whose extension allowlist omitted `pdf`:
+
+```
+</^[^.]+$|\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|ttf|map|json)$)([^.]+$)/>  →  /index.html  200
+```
+
+Any path whose extension was not on that list got rewritten, so
+`/Gregory_Snow_Resume.pdf` silently returned `index.html` as `text/html`. If a
+static file ever starts serving HTML in production, check this first — and note
+that a local static server will not reproduce it.
 
 ## Automatic Deployments
 
@@ -125,9 +146,9 @@ The application uses:
 - **Create React App 5.0.1** - Build tooling
 - **Node.js** - AWS Amplify uses latest LTS version by default
 
-There is no component library. The design is hairlines, type, and outlined
-controls, styled with plain CSS and custom properties — Material-UI was removed
-in the editorial refresh and should not come back.
+There is no component library. The design is bordered cards, tight sans
+headlines, and monospace metadata, styled with plain CSS and custom properties
+— Material UI was removed in the refresh and should not come back.
 
 ## Environment Variables (if needed)
 
@@ -196,18 +217,23 @@ that have already bitten once.
 - [ ] `npm run build` is clean (`CI=true npm run build` to catch warnings).
 - [ ] **39 experience bullets across 6 roles, all expanded on first paint**
       (10 / 5 / 5 / 7 / 6 / 6).
-- [ ] Cormorant Garamond and Lora both load — nothing falls back to a system serif.
+- [ ] Archivo, IBM Plex Sans, and IBM Plex Mono all load — nothing falls back
+      to a system font.
 - [ ] Five screenshot plates present; AI Recipe Book has none; every image has
-      alt text. *(Blocked until the screenshots are supplied — see
-      `src/assets/README.md`.)*
-- [ ] `Gregory_Snow_Resume.pdf` exists in `public/`, exported from the current
-      resume. **This is the one broken-link risk in the build.**
-- [ ] Moderate Populist resolves to `https://www.moderatepopulist.org` (the `www`
-      host, not the apex) and opens in a new tab.
+      alt text.
+- [ ] `Gregory_Snow_Resume.pdf` exists in `public/` **and resolves as
+      `application/pdf` on the deployed site.** An Amplify rewrite rule once
+      shadowed it and served `index.html` instead — see *Routing* above. Check
+      the live URL, not just the local build.
+- [ ] Moderate Populist resolves to `https://www.moderatepopulist.org` (the
+      `www` host, not the apex) and sdclinic.ai to `https://sdclinic.ai`; both
+      open in a new tab.
+- [ ] No clearance information anywhere on the page, and no cheeky taglines —
+      both were deliberately cut and must not come back from the resume.
 - [ ] 320 / 768 / 1440 widths — no horizontal scroll, plates shrink rather than
       overflow.
 - [ ] Keyboard tab order: skip link → nav → hero buttons → expand/collapse →
-      accordion triggers → form, with the gold focus ring visible throughout.
+      accordion triggers → form, with the cobalt focus ring visible throughout.
 - [ ] The contact form's `mailto:` opens with an encoded subject and body.
 
 ## Post-deploy
