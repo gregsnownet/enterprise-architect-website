@@ -1,7 +1,7 @@
 import React from 'react';
 import { SITE, TABS } from '../content/site';
 
-/** Persistent, sticky. Active tab is a tinted pill with an accent underline. */
+/** Persistent, sticky. Mono, numbered nav; active tab is a tinted pill with an accent underline. */
 export default function Header({ tab, onNavigate }) {
   return (
     <header className="header">
@@ -24,6 +24,7 @@ export default function Header({ tab, onNavigate }) {
               aria-current={tab === t.key ? 'page' : undefined}
               onClick={onNavigate}
             >
+              <span className="nav__n">{t.numeral}</span>
               {t.label}
             </a>
           ))}

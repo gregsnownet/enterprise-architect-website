@@ -1,29 +1,26 @@
 /* ==========================================================================
    Tokens and global ground.
 
-   Engineered, not decorative: dark chrome, light content, one cobalt accent.
+   Engineered, not decorative: light chrome, light content, one cobalt accent.
    Cards are bordered, never shadowed — there are no box-shadows in this design.
    ========================================================================== */
 
 :root {
   /* Ground */
-  --ink: #0f1319;          /* body text; dark chrome background */
+  --ink: #0f1319;          /* body text */
   --ground: #f6f7f9;       /* page ground; input fills; chip fills */
   --surface: #ffffff;      /* cards */
-  --on-dark: #f4f6f8;      /* text on dark */
 
   /* Accent — one cobalt */
   --accent: #1b4dd8;       /* primary fill, links, rules, mono labels, numerals */
   --accent-hover: #1740b8; /* pressed/hover on filled buttons */
-  --accent-on-dark: #7fa2f5; /* hero kicker */
-  --link-on-dark: #9dbaf9;   /* links inside dark panels — #1b4dd8 fails contrast there */
+  --accent-hover-border: rgba(27, 77, 216, 0.45); /* card border on hover */
 
   /* Lines */
   --border: rgba(15, 19, 25, 0.11);       /* card borders */
   --rule: rgba(15, 19, 25, 0.12);         /* section header rules, plate borders */
   --rule-soft: rgba(15, 19, 25, 0.09);    /* inner list and panel rules */
-  --border-on-dark: rgba(244, 246, 248, 0.14);
-  --grid-line: rgba(244, 246, 248, 0.045); /* hero blueprint grid */
+  --grid-line: rgba(15, 19, 25, 0.045);   /* hero blueprint grid */
 
   /* Type */
   --font-display: 'Archivo', 'Segoe UI', system-ui, sans-serif;
@@ -37,10 +34,11 @@
 
   /* Radius */
   --r-chip: 5px;
+  --r-nav: 5px;
   --r-mono: 6px;
   --r-control: 7px;
-  --r-card: 10px;
-  --r-card-lg: 12px;
+  --r-card: 6px;
+  --r-card-lg: 8px;
 }
 
 *,
@@ -51,8 +49,7 @@
 
 body {
   margin: 0;
-  /* Dark so overscroll shows the chrome colour, not white. */
-  background: var(--ink);
+  background: var(--ground);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 16px;
@@ -101,8 +98,8 @@ textarea::placeholder {
   outline-offset: 3px;
 }
 
-/* The only motion is the scroll-to-top on tab change, handled in JS and
-   gated on this same preference. */
+/* Motion is the scroll-to-top on tab change (gated in JS) and the hero caret
+   blink (gated in site.css), both off under this preference. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

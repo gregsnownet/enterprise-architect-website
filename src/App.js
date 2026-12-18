@@ -75,6 +75,8 @@ export default function App() {
             <SectionHead
               numeral={meta.numeral}
               title={meta.label}
+              path={meta.path}
+              domain={SITE.domain}
               standfirst={STANDFIRSTS[tab]}
             />
             <div className="section__body">

@@ -11,7 +11,7 @@ export default function Projects({ onGoToContact }) {
           const inDesign = project.status === 'In design';
 
           return (
-            <article className="card project" key={project.title}>
+            <article className="card card--hover project" key={project.title}>
               <div className="project__body">
                 <div className="project__head">
                   <div className="project__ident">

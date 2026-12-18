@@ -8,7 +8,7 @@ export default function Skills() {
       {SKILL_GROUPS.map((group) => (
         <div className="card capability" key={group.category}>
           <h3 className="capability__heading">{group.category}</h3>
-          <ul>
+          <ul className="capability__chips">
             {group.items.map((item) => (
               <li key={item}>{item}</li>
             ))}

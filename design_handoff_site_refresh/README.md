@@ -2,6 +2,9 @@
 
 ## Overview
 
+> **Update, 2026-12-17 — light chrome.** The header, hero, contact panel and footer moved from near-black to white; the hero facts became a terminal-style `whoami` card; nav is mono, uppercase and numbered; each section header carries its `gregsnow.net/<section>` address; About gained a six-card *Navy enterprise cloud — what I deliver* block; Capabilities items are chips; card radii are 6px / 8px with an accent border on hover. Where this README still describes dark chrome or the old radii, `design-reference/Gregory Snow Site.dc.html` and the code in `src/` are authoritative.
+
+
 A full visual and content refresh of **gregsnow.net**, the personal site of **Gregory Snow, Enterprise IT Solutions Architect** (San Diego). Three goals:
 
 1. **Stop looking AI-generated.** The deployed site uses a Material UI dark theme with a gradient hero, glass cards, and eight tabs — the default vocabulary of generated portfolio sites.

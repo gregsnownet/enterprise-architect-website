@@ -46,7 +46,7 @@ export default function Contact() {
         </button>
       </form>
 
-      <div className="contact__panel">
+      <div className="card contact__panel">
         <p className="contact__intro">{CONTACT.intro}</p>
         <dl className="routes">
           {CONTACT.routes.map((route) => (

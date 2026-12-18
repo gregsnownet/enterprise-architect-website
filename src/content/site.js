@@ -20,11 +20,11 @@ export const SITE = {
 };
 
 export const TABS = [
-  { key: 'about', label: 'About', numeral: '01' },
-  { key: 'projects', label: 'Projects', numeral: '02' },
-  { key: 'experience', label: 'Experience', numeral: '03' },
-  { key: 'skills', label: 'Capabilities', numeral: '04' },
-  { key: 'contact', label: 'Contact', numeral: '05' }
+  { key: 'about', label: 'About', numeral: '01', path: 'about' },
+  { key: 'projects', label: 'Projects', numeral: '02', path: 'projects' },
+  { key: 'experience', label: 'Experience', numeral: '03', path: 'experience' },
+  { key: 'skills', label: 'Capabilities', numeral: '04', path: 'capabilities' },
+  { key: 'contact', label: 'Contact', numeral: '05', path: 'contact' }
 ];
 
 export const STANDFIRSTS = {
@@ -38,24 +38,32 @@ export const STANDFIRSTS = {
 };
 
 export const HERO = {
-  kicker: 'Enterprise architecture · Cloud · AI-accelerated delivery',
-  headline: 'Enterprise systems that move at mission speed.',
+  kicker: 'Navy enterprise IT · Azure Government & GCC High · AI-accelerated delivery',
+  headline: 'Enterprise systems that move',
+  headlineAccent: 'at mission speed.',
   lead:
-    'I am an Enterprise IT Solutions Architect with twenty years designing, securing, and modernizing mission-critical infrastructure for defense, healthcare, and legal organizations. Today I lead technical delivery for a 90-person team on Navy Enterprise Networks, using AI-accelerated engineering to carry solutions from concept to production in days.',
-  primaryCta: 'View the work',
+    'I am an Enterprise IT Solutions Architect with twenty years designing, securing, and modernizing mission-critical infrastructure for defense, healthcare, and legal organizations. Today I lead technical delivery for a 90-person team on the U.S. Navy’s overseas enterprise networks — bringing Microsoft 365, Azure Government, and GCC High to Naval sites worldwide, and using AI-accelerated engineering to move solutions from concept to production in days.',
+  primaryCta: 'View the work →',
   secondaryCta: 'Start a conversation',
-  proof: ['Twenty years enterprise IT', '90+ person delivery team', 'Azure Solutions Architect Expert']
+  proof: [
+    'Twenty years enterprise IT',
+    '90+ person delivery team',
+    'Azure Solutions Architect Expert',
+    'Azure Government · GCC High · M365',
+    'NIST 800-53 · RMF · DISA STIG'
+  ]
 };
 
 export const FACTS = [
   { label: 'Discipline', value: 'Enterprise architecture' },
   { label: 'Certification', value: 'Azure Solutions Architect Expert' },
-  { label: 'Current focus', value: 'Navy Enterprise Networks' },
+  { label: 'Current focus', value: 'Navy overseas enterprise cloud' },
+  { label: 'Platforms', value: 'Azure Government · GCC High' },
   { label: 'Based in', value: 'San Diego, California' }
 ];
 
 export const ABOUT_PARAGRAPHS = [
-  'I translate mission requirements into architecture that is secure, scalable, and genuinely supportable. Twenty years in, the through-line is that I have never stopped being hands-on — I can hold an enterprise architecture in my head and still open a terminal. I have carried Windows Server, Active Directory, PKI, Exchange, and Azure estates through migrations, audits, and outages in environments where downtime is measured in patient care or mission readiness.',
+  'I translate mission requirements into architecture that is secure, scalable, and genuinely supportable. Twenty years in, the through-line is that I have never stopped being hands-on — I set enterprise architecture direction and stay close enough to the build to validate it. I have carried Windows Server, Active Directory, PKI, Exchange, and Azure estates through migrations, audits, and outages in environments where downtime is measured in patient care or mission readiness.',
   'What changed in the last two years is velocity. I use Claude, Copilot, and ChatGPT the way I once used a lab: to draft solution designs, generate and review automation, pressure-test architecture decisions, and turn engineering documentation around in an afternoon. My team delivers faster because the mechanical work is now a conversation. The discipline matters as much as the speed — AI drafts, engineers own, and nothing reaches a production Navy network without a person who can defend every line of it.',
   'I build software myself: iOS applications, web platforms, cloud infrastructure. It has made me a better architect. Once you have shipped and maintained an application end to end, you write sharper requirements for the teams who do it at scale.'
 ];
@@ -69,10 +77,21 @@ export const CERT_CALLOUT = {
     'The expert-level Microsoft credential for designing infrastructure, identity, security, and governance on Azure — the discipline behind the Navy’s Azure Government and GCC High deployments I architect today.'
 };
 
+/* "Navy enterprise cloud — what I deliver": the six areas of the current role,
+   shown in About between the intro and Selected impact. */
+export const MISSION = [
+  { title: 'Cloud enablement', description: 'Set the strategy that brings Microsoft 365 and Azure Government services to Navy users across overseas regions.' },
+  { title: 'Hybrid identity', description: 'Lead hybrid identity across Azure Government and GCC High, giving users secure cloud access built on Active Directory and DoD PKI.' },
+  { title: 'Security & accreditation', description: 'Design to NIST SP 800-53, RMF, and DISA STIG from the outset, so security is built in ahead of accreditation, audit, and continuous monitoring.' },
+  { title: 'Core infrastructure', description: 'Senior technical authority for identity, PKI, messaging, endpoint management, and storage at Naval sites worldwide, and escalation point for high-risk issues.' },
+  { title: 'Automation & IaC', description: 'Automated, standardized builds that shorten delivery time and reduce configuration drift across the estate.' },
+  { title: 'AI-accelerated engineering', description: 'Generative AI introduced as a governed part of delivery, speeding design, automation, and documentation while engineers review every change.' }
+];
+
 export const ACCOMPLISHMENTS = [
-  'Technical Lead for a 90+ person team delivering IT solutions across OCONUS Navy Enterprise Networks.',
+  'Lead technical delivery for a 90+ person team across the U.S. Navy’s overseas enterprise networks.',
   'Established generative AI as a governed part of engineering delivery — design, automation, and documentation — on a program where nothing ships unreviewed.',
-  'Architected the strategy enabling Navy M365 and Azure Government services across OCONUS regions.',
+  'Architected the strategy enabling Navy Microsoft 365 and Azure Government services across overseas regions.',
   'Delivered secure hybrid cloud for federal agencies and modernized legacy estates into platforms teams can maintain.',
   'Sustained "Tier Zero" clinical systems for a Level I trauma center, where uptime is measured in patient care.',
   'Operated global infrastructure of 600+ servers across 16 sites, including a 6TB migration and full Exchange modernization.'
