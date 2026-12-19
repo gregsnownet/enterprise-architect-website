@@ -83,7 +83,7 @@ export const MISSION = [
   { title: 'Cloud enablement', description: 'Set the strategy that brings Microsoft 365 and Azure Government services to Navy users across overseas regions.' },
   { title: 'Hybrid identity', description: 'Lead hybrid identity across Azure Government and GCC High, giving users secure cloud access built on Active Directory and DoD PKI.' },
   { title: 'Security & accreditation', description: 'Design to NIST SP 800-53, RMF, and DISA STIG from the outset, so security is built in ahead of accreditation, audit, and continuous monitoring.' },
-  { title: 'Core infrastructure', description: 'Senior technical authority for identity, PKI, messaging, endpoint management, and storage at Naval sites worldwide, and escalation point for high-risk issues.' },
+  { title: 'Core infrastructure', description: 'Technical lead for identity, PKI, messaging, endpoint management, and storage at Naval sites worldwide, and escalation point for high-risk issues.' },
   { title: 'Automation & IaC', description: 'Automated, standardized builds that shorten delivery time and reduce configuration drift across the estate.' },
   { title: 'AI-accelerated engineering', description: 'Generative AI introduced as a governed part of delivery, speeding design, automation, and documentation while engineers review every change.' }
 ];
@@ -227,7 +227,7 @@ export const EXPERIENCES = [
     company: 'Booz Allen Hamilton',
     years: 'Sep 2019 — Present',
     description:
-      'Technical lead and senior technical authority for enterprise Windows infrastructure services supporting the U.S. Navy’s OCONUS enterprise network program. I lead a team of Windows Server engineers building enterprise IT solutions deployed at Naval sites worldwide, and own solution architecture, technical review of every engineered solution, engineering capacity development, and the identification of new value opportunities for the client.',
+      'Technical lead for enterprise Windows infrastructure services supporting the U.S. Navy’s OCONUS enterprise network program. I lead a team of Windows Server engineers building enterprise IT solutions deployed at Naval sites worldwide, and own solution architecture, technical review of every engineered solution, engineering capacity development, and the identification of new value opportunities for the client.',
     achievements: [
       'Serve as senior technical lead across Active Directory, PKI, Exchange, MECM, storage, and messaging services, and as escalation point for complex, high-risk engineering and operational issues',
       'Use generative AI tools to expedite engineering solution development, automation, and documentation delivery',
